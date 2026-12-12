@@ -579,7 +579,12 @@
     .hero-side { padding: 1rem 1.2rem 1.2rem; grid-template-columns: repeat(2, 1fr); }
     .hero::after { font-size: 6rem; bottom: -1.2rem; right: -0.8rem; }
     .card-grid { grid-template-columns: 1fr; }
-    .card-name { font-size: 0.82rem; }
+    .card-name {
+      font-size: 0.82rem;
+      white-space: normal; overflow: visible; text-overflow: clip;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow-wrap: anywhere;
+    }
     .card-desc { font-size: 0.66rem; }
     .contact-card { padding: 1.2rem; }
     .theme-toggle { bottom: 1rem; right: 1rem; width: 40px; height: 40px; }
@@ -823,7 +828,7 @@
           <div class="card-icon" aria-hidden="true">💬</div>
           <div class="card-text">
             <p class="card-name">좋아해영어</p>
-            <p class="card-desc">영어 대사 로맨스·상황극 쇼츠 · @JoahaeEnglish</p>
+            <p class="card-desc">영어 대사 로맨스·상황극 쇼츠</p>
           </div>
           <div class="card-meta"><span class="tag">YT</span><span class="card-arrow" aria-hidden="true">↗</span></div>
         </a>
@@ -874,7 +879,7 @@
           <div class="card-icon" aria-hidden="true">📘</div>
           <div class="card-text">
             <p class="card-name">초미비니의 중학 영단어 쪼개기</p>
-            <p class="card-desc">중학 영단어 970 · 교보eBook 4,500원</p>
+            <p class="card-desc">중학 영단어 970 · 4,500원</p>
           </div>
           <div class="card-meta"><span class="tag">eBook</span><span class="card-arrow" aria-hidden="true">↗</span></div>
         </a>
@@ -884,7 +889,7 @@
           <div class="card-icon" aria-hidden="true">📙</div>
           <div class="card-text">
             <p class="card-name">초미비니의 고등 영단어 쪼개기</p>
-            <p class="card-desc">고등 영단어 1,000 · 교보eBook 4,500원</p>
+            <p class="card-desc">고등 영단어 1,000 · 4,500원</p>
           </div>
           <div class="card-meta"><span class="tag">eBook</span><span class="card-arrow" aria-hidden="true">↗</span></div>
         </a>
@@ -915,7 +920,7 @@
           <div class="card-icon" aria-hidden="true">🀄</div>
           <div class="card-text">
             <p class="card-name">사자성어 쪼개기</p>
-            <p class="card-desc">400개 · 20일 커리큘럼 · 플래시카드·퀴즈·오답노트</p>
+            <p class="card-desc">400개 · 20일 커리큘럼 · 퀴즈·오답노트</p>
           </div>
           <div class="card-meta"><span class="tag">Play</span><span class="card-arrow" aria-hidden="true">↗</span></div>
         </a>
