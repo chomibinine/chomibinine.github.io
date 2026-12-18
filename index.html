@@ -326,6 +326,23 @@
   .link-card.static { background: transparent; border-style: dashed; border-color: var(--line-strong); box-shadow: none; }
   .link-card.static .card-icon { filter: saturate(.6); }
 
+
+  /* latest post line (blog cards) */
+  .card-latest {
+    margin-top: 8px; display: flex; align-items: center; gap: 6px; min-width: 0;
+    font-size: .8rem; color: var(--text-2);
+  }
+  .card-latest[hidden] { display: none; }
+  .card-latest .new {
+    flex-shrink: 0; font-size: .66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: var(--cs); color: var(--c);
+  }
+  .card-latest .lt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+  /* visitor counter */
+  .stat.counter { align-items: center; gap: 10px; }
+  .stat.counter img { display: block; height: 20px; width: auto; border-radius: 4px; }
+
   /* ================= FEATURED ================= */
   .featured-section { --c: var(--accent); --cs: var(--accent-soft); }
   .hero {
@@ -533,7 +550,7 @@
   </div>
 
   <header class="hero-head">
-    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>2026.12.12 기준</p>
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>2026.12.18 기준</p>
     <h1 class="site-title">CHOMIBININE<span class="accent-dot" aria-hidden="true"></span></h1>
     <p class="site-subtitle">
       글을 쓰고, 사이트를 만들고, 매일 아침 블로그에 새 글을 올립니다.
@@ -544,6 +561,7 @@
       <div class="stat"><b>05</b><span>Blogs</span></div>
       <div class="stat"><b>03</b><span>Channels</span></div>
       <div class="stat"><b>04</b><span>Apps</span></div>
+      <div class="stat counter" title="hits.sh 방문자 카운터 (오늘 / 전체)"><span>방문자</span><img src="https://hits.sh/chomibinine.github.io.svg?view=today-total&amp;style=flat-square&amp;label=today%20%2F%20total&amp;color=e8590c" alt="방문자 수 (오늘 / 전체)" height="20" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></div>
     </div>
   </header>
 </div>
@@ -668,53 +686,58 @@
         <span class="section-count">5 Blogs · 매일 08:30</span>
       </div>
       <div class="card-grid">
-        <a href="https://oesinteolgi.blogspot.com/" target="_blank" rel="noopener" class="link-card"
+        <a href="https://oesinteolgi.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="oesinteolgi"
            data-name="외신털기 블로그 외신 글로벌 경제 테크 시사 뉴스 로이터 AFP"
            data-desc="Reuters·AFP 1차 보도로 읽는 글로벌 경제·테크·시사">
           <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-news"/></svg></div>
           <div class="card-text">
             <p class="card-name">외신털기</p>
             <p class="card-desc">글로벌 경제·테크·시사 — 외신 1차 보도 브리핑</p>
+            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
           </div>
           <div class="card-meta"><span class="tag">Blog</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
         </a>
-        <a href="https://asinayotv.blogspot.com/" target="_blank" rel="noopener" class="link-card"
+        <a href="https://asinayotv.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="asinayotv"
            data-name="아시나요티비 asinayotv 블로그 상식 과학 역사 생활 지식"
            data-desc="상식·과학·역사·생활 지식 — '혹시 이거 아시나요?'">
           <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-bulb"/></svg></div>
           <div class="card-text">
             <p class="card-name">아시나요티비</p>
             <p class="card-desc">상식·과학·역사·생활 지식</p>
+            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
           </div>
           <div class="card-meta"><span class="tag">Blog</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
         </a>
-        <a href="https://destinyroot.blogspot.com/" target="_blank" rel="noopener" class="link-card"
+        <a href="https://destinyroot.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="destinyroot"
            data-name="DestinyRoot destinyroot 데스티니노트 destiny note blog english 글로벌 영어 사주 명리 동서양 운세 띠별 별자리 tarot horoscope saju"
            data-desc="English — 글로벌 사주·동서양 운세 블로그">
           <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-globe"/></svg></div>
           <div class="card-text">
             <p class="card-name">DestinyRoot</p>
             <p class="card-desc">English · 글로벌 사주·동서양 운세</p>
+            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
           </div>
           <div class="card-meta"><span class="tag en">EN</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
         </a>
-        <a href="https://destinote.blogspot.com/" target="_blank" rel="noopener" class="link-card"
+        <a href="https://destinote.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="destinote"
            data-name="운명노트 destinote 블로그 한국어 명리학 에세이 역사 인물 사주 풀이 대운"
            data-desc="한국어 — 명리학 에세이 &amp; 역사·인물 사주 풀이">
           <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-notebook"/></svg></div>
           <div class="card-text">
             <p class="card-name">운명노트</p>
             <p class="card-desc">한국어 · 명리학 에세이·인물 사주</p>
+            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
           </div>
           <div class="card-meta"><span class="tag ko">KO</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
         </a>
-        <a href="https://beyondtheexam.blogspot.com/" target="_blank" rel="noopener" class="link-card"
+        <a href="https://beyondtheexam.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="beyondtheexam"
            data-name="시험엔 안 나오는데 beyond the exam 블로그 교과서 밖 호기심 과학 인문 언어"
            data-desc="교과서 밖 호기심 — 과학·인문·언어 스토리">
           <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-compass"/></svg></div>
           <div class="card-text">
             <p class="card-name">시험엔 안 나오는데</p>
             <p class="card-desc">교과서 밖 호기심 — 과학·인문·언어 스토리</p>
+            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
           </div>
           <div class="card-meta"><span class="tag">Blog</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
         </a>
@@ -998,7 +1021,7 @@
     <span class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>CHOMIBININE</span>
     <div class="footer-meta">
       <span>Digital Hub — All Links in One Place</span>
-      <span>Updated 2026.12.12</span>
+      <span>Updated 2026.12.18</span>
     </div>
   </footer>
 </div>
@@ -1114,6 +1137,36 @@
       doSearch();
       input.blur();
     }
+  });
+
+
+  // ===== BLOG: LATEST POST (Blogger JSONP feed) =====
+  var feedCards = Array.prototype.slice.call(document.querySelectorAll('[data-feed]'));
+  feedCards.forEach(function (card, i) {
+    var blog = card.getAttribute('data-feed');
+    if (!/^[a-z0-9-]+$/.test(blog)) return;
+    var cb = '__hubFeed' + i;
+    var sc = document.createElement('script');
+    window[cb] = function (data) {
+      try {
+        var e = data && data.feed && data.feed.entry && data.feed.entry[0];
+        if (!e) return;
+        var title = (e.title && e.title.$t) || '';
+        var d = e.published && e.published.$t ? new Date(e.published.$t) : null;
+        if (!title) return;
+        var line = card.querySelector('.card-latest');
+        var when = d && !isNaN(d) ? ' · ' + (d.getMonth() + 1) + '.' + d.getDate() : '';
+        line.querySelector('.lt').textContent = title + when;
+        line.hidden = false;
+        card.setAttribute('title', '최신 글: ' + title);
+        card._haystack += ' ' + title.toLowerCase();
+      } catch (err) {}
+      finally { try { delete window[cb]; } catch (e2) { window[cb] = undefined; } if (sc.parentNode) sc.parentNode.removeChild(sc); }
+    };
+    sc.src = 'https://' + blog + '.blogspot.com/feeds/posts/summary?alt=json-in-script&max-results=1&callback=' + cb;
+    sc.async = true;
+    sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); };
+    document.body.appendChild(sc);
   });
 
   // ===== ACTIVE SECTION IN NAV =====
