@@ -134,7 +134,7 @@ def add(group, name, status, detail):
 
 # ---------- 1. 사이트 3곳 + ads.txt ----------
 for key, name, url, adsense_expected in SITES:
-    status, html, err = fetch(url)
+    status, html, err = fetch(url, retries=1, backoff=(4,))
     if status != 200:
         add("사이트", name, "FAIL", f"HTTP {status if status is not None else 'ERR'} · {url} · {err or 'no response'}")
         continue
@@ -199,7 +199,7 @@ for bi, (key, name, home, feed_url, kind) in enumerate(BLOGS):
         add("블로그", name, "FAIL", f"HTTP {status if status is not None else 'ERR'} · {home} · {err or 'no response'}")
 
     # 최신 글(피드)
-    fs, body, ferr = fetch(feed_url)
+    fs, body, ferr = fetch(feed_url, retries=1, backoff=(4,))
     latest_title, latest_date, latest_days, feed_title = "", "", None, ""
     if fs != 200 or not body.strip():
         add("최신 글", name, "FAIL", f"피드 HTTP {fs if fs is not None else 'ERR'} · {feed_url} · {ferr or ''}")
@@ -239,7 +239,7 @@ for bi, (key, name, home, feed_url, kind) in enumerate(BLOGS):
 # ---------- 3. 유튜브 채널 RSS 4개 ----------
 for key, name, handle, channel_id in YOUTUBE:
     feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-    status, body, err = fetch(feed_url)
+    status, body, err = fetch(feed_url, retries=2, backoff=(3, 8))
     if status != 200 or not body.strip():
         add("유튜브 RSS", name, "FAIL", f"HTTP {status if status is not None else 'ERR'} · {feed_url} · {err or ''}")
         continue
