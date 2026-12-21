@@ -1,0 +1,73 @@
+name: Weekly Health Check (주간 헬스체크)
+
+# 261221_04 회의 A안 확정(2026-12-21) — 공개 저장소 Actions 주 1회 자동 점검
+# ① 사이트 3곳(허브·KnowledgeRoot·DestinyRoot) HTTP·제목·AdSense 스니펫·ads.txt
+# ② Google 블로그 5곳 + 네이버 블로그 asinayotv HTTP·최신 글
+# ③ 유튜브 채널 RSS 4개(아시나요TV·좋아해영어·AI 비서회의·운명뿌리)
+# 결과: Job Summary + Artifact(reports/health-check.md) · 실패(FAIL) 시 운영 티켓 Issue 등록
+# 정본(SSOT)은 Google Drive _AI_공유허브/00_비서회의실 — 이 워크플로는 읽기 전용 점검만 한다.
+
+on:
+  schedule:
+    # 매주 월요일 07:10 KST (일요일 22:10 UTC) — 주 1회
+    - cron: '10 22 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-health-check
+  cancel-in-progress: false
+
+jobs:
+  health-check:
+    name: 사이트·블로그·유튜브·AdSense 헬스체크
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 헬스체크 실행
+        id: check
+        run: python3 .github/scripts/health_check.py
+
+      - name: 결과 Artifact 업로드
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-check-${{ steps.check.outputs.date || github.run_number }}
+          path: reports/health-check.md
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: 실패 시 운영 티켓 Issue 등록
+        if: steps.check.outputs.failed != '0' && steps.check.outputs.failed != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CHECK_DATE: ${{ steps.check.outputs.date }}
+        run: |
+          set -euo pipefail
+          gh label create "운영티켓" --repo "$REPO" --color "B60205" \
+            --description "운영 티켓(장애·깨진 링크·Actions 실패) — 261221_04 A안" --force || true
+          TITLE="[운영 티켓] 주간 헬스체크 실패 — ${CHECK_DATE}"
+          BODY="$(cat reports/health-check.md)"
+          EXISTING="$(gh issue list --repo "$REPO" --state open --label "운영티켓" --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$REPO" --body "$BODY"
+          else
+            gh issue create --repo "$REPO" --title "$TITLE" --body "$BODY" --label "운영티켓"
+          fi
+
+      - name: 요약에 결과 안내
+        if: always()
+        run: |
+          echo "헬스체크 완료: FAIL=${{ steps.check.outputs.failed || '?' }} WARN=${{ steps.check.outputs.warned || '?' }} — reports/health-check.md"
