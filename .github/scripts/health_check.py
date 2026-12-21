@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -55,7 +56,7 @@ YOUTUBE = [
 ]
 
 
-def fetch(url, timeout=TIMEOUT):
+def _fetch_once(url, timeout=TIMEOUT):
     """(status, text, error) 반환. HTTP 오류도 status와 본문을 돌려준다."""
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
@@ -75,6 +76,17 @@ def fetch(url, timeout=TIMEOUT):
             return e.code, "", str(e2)
     except Exception as e:  # noqa: BLE001
         return None, "", str(e)
+
+
+def fetch(url, timeout=TIMEOUT, retries=0, backoff=(4, 10)):
+    """HTTP 429/503(일시 제한)만 지정한 횟수만큼 쉬었다가 다시 요청한다."""
+    status, text, err = _fetch_once(url, timeout)
+    for i in range(retries):
+        if status not in (429, 503):
+            break
+        time.sleep(backoff[min(i, len(backoff) - 1)])
+        status, text, err = _fetch_once(url, timeout)
+    return status, text, err
 
 
 def extract_title(html):
@@ -165,32 +177,43 @@ for key, name, url, adsense_expected in SITES:
             add("ads.txt", name, "INFO", f"HTTP {at_status if at_status is not None else 'ERR'} · 없음(AdSense 미연결 사이트)")
 
 # ---------- 2. 블로그 6곳(구글 5 + 네이버 1) ----------
-for key, name, home, feed_url, kind in BLOGS:
-    status, html, err = fetch(home)
-    if status != 200:
-        add("블로그", name, "FAIL", f"HTTP {status if status is not None else 'ERR'} · {home} · {err or 'no response'}")
-    else:
-        title = extract_title(html)
-        add("블로그", name, "PASS", f"HTTP 200 · 제목: {title or '(없음)'}")
+for bi, (key, name, home, feed_url, kind) in enumerate(BLOGS):
+    # Blogger 는 짧은 간격의 연속 요청에 HTTP 429(일시 제한)를 주므로 2.5초 간격 + 429 시 재시도
+    if bi > 0:
+        time.sleep(2.5)
+    status, html, err = fetch(home, retries=2, backoff=(5, 12))
+    page_title = ""
+    if status == 200:
+        page_title = extract_title(html)
+        add("블로그", name, "PASS", f"HTTP 200 · 제목: {page_title or '(없음)'}")
         if kind == "blogger":
             has_pub = f"ca-pub-{ADSENSE_PUB}" in html
             add("AdSense 스니펫", name, "PASS" if has_pub else "FAIL",
                 (f"ca-pub-{ADSENSE_PUB} 확인" if has_pub else f"ca-pub-{ADSENSE_PUB} 없음 · {home}"))
+    elif status in (429, 503):
+        # 일시적 요청 제한 — 실패 티켓 대상이 아니다. 피드로 제목·최신 글을 확인한다.
+        add("블로그", name, "WARN", f"HTTP {status} 일시 제한(재시도 2회 후) · {home} — 피드 기준으로 확인")
+        if kind == "blogger":
+            add("AdSense 스니펫", name, "WARN", f"홈페이지 HTTP {status} 로 스니펫 미확인 — 다음 주 점검에서 재확인")
+    else:
+        add("블로그", name, "FAIL", f"HTTP {status if status is not None else 'ERR'} · {home} · {err or 'no response'}")
 
     # 최신 글(피드)
     fs, body, ferr = fetch(feed_url)
-    latest_title, latest_date, latest_days = "", "", None
+    latest_title, latest_date, latest_days, feed_title = "", "", None, ""
     if fs != 200 or not body.strip():
         add("최신 글", name, "FAIL", f"피드 HTTP {fs if fs is not None else 'ERR'} · {feed_url} · {ferr or ''}")
         continue
     try:
         if kind == "blogger":
             data = json.loads(body)
+            feed_title = (data.get("feed", {}).get("title", {}).get("$t", "") or "").strip()
             entry = (data.get("feed", {}).get("entry") or [{}])[0]
             latest_title = entry.get("title", {}).get("$t", "")
             published = entry.get("published", {}).get("$t", "")
         else:  # naver RSS
             root = ET.fromstring(body)
+            feed_title = (root.findtext("./channel/title") or "").strip()
             item = root.find("./channel/item")
             if item is not None:
                 latest_title = (item.findtext("title") or "").strip()
@@ -206,6 +229,8 @@ for key, name, home, feed_url, kind in BLOGS:
         continue
     latest_date, latest_days = days_ago(published)
     detail = f"최신 글: {latest_title[:70]} ({latest_date}" + (f" · {latest_days}일 전" if latest_days is not None else "") + ")"
+    if feed_title and not page_title:
+        detail = f"피드 제목: {feed_title} · " + detail
     if latest_days is not None and latest_days > 14:
         add("최신 글", name, "WARN", detail + " — 14일 넘게 새 글이 없음")
     else:
