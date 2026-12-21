@@ -237,9 +237,15 @@ for bi, (key, name, home, feed_url, kind) in enumerate(BLOGS):
         add("최신 글", name, "PASS", detail)
 
 # ---------- 3. 유튜브 채널 RSS 4개 ----------
-for key, name, handle, channel_id in YOUTUBE:
+for yi, (key, name, handle, channel_id) in enumerate(YOUTUBE):
+    # 유튜브도 GitHub Actions 러너 IP에 HTTP 503(일시 제한)을 간헐적으로 준다 → 간격 + 재시도, 최종 429/503은 WARN
+    if yi > 0:
+        time.sleep(1.5)
     feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-    status, body, err = fetch(feed_url, retries=2, backoff=(3, 8))
+    status, body, err = fetch(feed_url, retries=3, backoff=(3, 8, 15))
+    if status in (429, 503):
+        add("유튜브 RSS", name, "WARN", f"HTTP {status} 일시 제한(재시도 3회 후) · {feed_url} — 다음 주 점검에서 재확인")
+        continue
     if status != 200 or not body.strip():
         add("유튜브 RSS", name, "FAIL", f"HTTP {status if status is not None else 'ERR'} · {feed_url} · {err or ''}")
         continue
