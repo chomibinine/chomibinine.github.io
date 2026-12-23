@@ -255,7 +255,7 @@
   .panel.about { background: var(--text); color: var(--bg); border-color: transparent; position: relative; overflow: hidden; }
   .panel.about::after { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%; background: var(--grad); opacity: .55; filter: blur(30px); }
   .panel.about h3 { color: inherit; opacity: .6; }
-  .about-big { position: relative; font-size: 1.35rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 10px; }
+  .panel.about .about-big { position: relative; font-size: 1.35rem; opacity: 1; font-weight: 900; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 10px; }
   .panel.about p { position: relative; font-size: .9rem; opacity: .82; }
   .about-tags { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
   .about-tags span { font-size: .74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; opacity: .75; }
@@ -369,7 +369,7 @@
         <a class="stat" href="#ebook" style="--c:var(--c-ebook)"><b>5</b><span>전자책</span></a>
         <a class="stat" href="#app" style="--c:var(--c-app)"><b>4</b><span>앱</span></a>
       </div>
-      <p class="visits" title="hits.sh 방문자 카운터 (오늘 / 전체)">방문자 <img src="https://hits.sh/chomibinine.github.io.svg?view=today-total&amp;style=flat-square&amp;label=today%20%2F%20total&amp;color=e8590c" alt="방문자 수 (오늘 / 전체)" height="20" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'"></p>
+      <p class="visits" title="hits.sh 방문자 카운터 (오늘 / 전체)">방문자 <img src="https://hits.sh/chomibinine.github.io.svg?view=today-total&amp;style=flat-square&amp;label=today%20%2F%20total&amp;color=e8590c" alt="방문자 수 (오늘 / 전체)" height="20" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></p>
     </header>
   </div>
 </div>
@@ -416,7 +416,7 @@
             <span class="nplat">조아라 · 무료 연재 · 판타지</span>
             <span class="nm">사국지: AI 참모들과 삼국지에 나라를 세웠다</span>
             <span class="ds">눈을 떠 보니 서기 195년, 작은 성 운성의 성주. 위·촉·오 사이에서 AI 참모들과 네 번째 나라를 세운다.</span>
-            <span class="ncta">1화부터 읽기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <span class="ncta">작품 보러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </span>
         </a>
         <a href="https://www.munpia.com/novel/detail/636337" target="_blank" rel="noopener" class="novel n2"
@@ -426,7 +426,7 @@
             <span class="nplat">문피아 · 무료 연재 · 현대판타지 · 매일</span>
             <span class="nm">멸망 D-180, 폐건물 샀더니 대한민국이 세 들어옴</span>
             <span class="ds">나한테만 보이는 '멸망 후 감정가'. 열두 번 유찰된 폐광 하나로, 180일 뒤 대한민국을 세입자로 받는다.</span>
-            <span class="ncta">1화부터 읽기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <span class="ncta">작품 보러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </span>
         </a>
       </div>
@@ -498,7 +498,7 @@
           <span class="body">
             <span class="nm">외신털기</span>
             <span class="ds">해외 언론 원문으로 읽는 글로벌 이슈와 한국 이야기</span>
-            <span class="latest" hidden><b>NEW</b><span class="lt"></span></span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -508,7 +508,7 @@
           <span class="body">
             <span class="nm">아시나요티비</span>
             <span class="ds">&quot;혹시 이거 아시나요?&quot; 상식·과학·역사·생활 지식</span>
-            <span class="latest" hidden><b>NEW</b><span class="lt"></span></span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -518,7 +518,7 @@
           <span class="body">
             <span class="nm">DestinyRoot</span>
             <span class="ds">English · 글로벌 사주·동서양 운세</span>
-            <span class="latest" hidden><b>NEW</b><span class="lt"></span></span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag en">EN</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -528,7 +528,7 @@
           <span class="body">
             <span class="nm">운명노트</span>
             <span class="ds">명리학 에세이 · 역사 인물 사주 풀이</span>
-            <span class="latest" hidden><b>NEW</b><span class="lt"></span></span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -538,7 +538,7 @@
           <span class="body">
             <span class="nm">시험엔 안 나오는데</span>
             <span class="ds">교과서 밖 호기심 — 과학·인문·언어 이야기</span>
-            <span class="latest" hidden><b>NEW</b><span class="lt"></span></span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
