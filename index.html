@@ -2,17 +2,17 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>chomibinine — 디지털 허브</title>
-<meta name="description" content="초미비니(chomibinine)의 모든 링크 — 사이트 4곳, 블로그 5곳, 유튜브 3채널, 전자책, Google Play 앱, 작업 도구를 한 페이지에.">
-<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+<meta name="description" content="초미비니(chomibinine)의 모든 링크 — 웹소설 2편, 사이트 4곳, 블로그 7곳, 유튜브 4채널, 전자책, Google Play 앱을 한 페이지에.">
+<meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23f76707'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a2f'/%3E%3Cstop offset='1' stop-color='%23e8364f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23fff'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="chomibinine">
 <meta property="og:title" content="chomibinine — 디지털 허브">
-<meta property="og:description" content="사이트 4곳 · 블로그 5곳 · 유튜브 3채널 · 전자책 · Google Play 앱까지, 초미비니의 모든 링크를 한 페이지에.">
+<meta property="og:description" content="웹소설 · 사이트 · 블로그 · 유튜브 · 전자책 · 앱까지, 초미비니의 모든 링크를 한 페이지에.">
 <meta property="og:url" content="https://chomibinine.github.io/">
 <meta name="twitter:card" content="summary">
 <script>
@@ -29,458 +29,256 @@
 <style>
   /* ================= TOKENS ================= */
   :root {
-    --bg: #fafaf9;
-    --bg-2: #f4f4f2;
+    --bg: #f7f5f2;
     --surface: #ffffff;
-    --surface-2: #f7f7f5;
-    --line: rgba(24,24,27,0.09);
-    --line-strong: rgba(24,24,27,0.16);
-    --text: #18181b;
-    --text-2: #3f3f46;
-    --muted: #63636b;
-    --accent: #e8590c;
-    --accent-soft: rgba(232,89,12,0.10);
-    --ring: rgba(232,89,12,0.35);
-    --shadow-sm: 0 1px 2px rgba(24,24,27,0.04);
-    --shadow-md: 0 1px 2px rgba(24,24,27,0.04), 0 8px 24px -8px rgba(24,24,27,0.14);
-    --glass: rgba(250,250,249,0.78);
+    --surface-2: #f2efea;
+    --line: rgba(28,25,23,.08);
+    --line-2: rgba(28,25,23,.15);
+    --text: #1c1917;
+    --text-2: #44403c;
+    --muted: #6b6560;
+    --accent: #f0592a;
+    --accent-2: #e8364f;
+    --grad: linear-gradient(135deg, #ff7a2f 0%, #e8364f 100%);
+    --ring: rgba(240,89,42,.38);
+    --shadow: 0 1px 2px rgba(28,25,23,.04), 0 6px 18px -10px rgba(28,25,23,.18);
+    --shadow-up: 0 2px 4px rgba(28,25,23,.05), 0 16px 32px -14px rgba(28,25,23,.28);
+    --glass: rgba(247,245,242,.82);
 
-    --c-sites: #d9480f;  --cs-sites: rgba(217,72,15,0.10);
-    --c-blog: #2b8a3e;   --cs-blog: rgba(43,138,62,0.10);
-    --c-yt: #e03131;     --cs-yt: rgba(224,49,49,0.10);
-    --c-ebook: #1971c2;  --cs-ebook: rgba(25,113,194,0.10);
-    --c-app: #6741d9;    --cs-app: rgba(103,65,217,0.10);
-    --c-tools: #495057;  --cs-tools: rgba(73,80,87,0.10);
-    --c-contact: #c2255c; --cs-contact: rgba(194,37,92,0.10);
+    --c-novel: #c2410c; --cs-novel: rgba(194,65,12,.10);
+    --c-sites: #ea580c; --cs-sites: rgba(234,88,12,.10);
+    --c-blog:  #15803d; --cs-blog:  rgba(21,128,61,.10);
+    --c-yt:    #dc2626; --cs-yt:    rgba(220,38,38,.10);
+    --c-ebook: #1d4ed8; --cs-ebook: rgba(29,78,216,.09);
+    --c-app:   #7c3aed; --cs-app:   rgba(124,58,237,.10);
+    --c-tools: #57534e; --cs-tools: rgba(87,83,78,.10);
+    --c-contact:#be185d;--cs-contact:rgba(190,24,93,.10);
 
-    --radius: 16px;
-    --maxw: 1180px;
+    --r: 18px;
+    --maxw: 1120px;
     --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
   }
-
   [data-theme="dark"] {
-    --bg: #0e0e10;
-    --bg-2: #141417;
-    --surface: #17171a;
-    --surface-2: #1d1d21;
-    --line: rgba(255,255,255,0.08);
-    --line-strong: rgba(255,255,255,0.16);
-    --text: #f4f4f5;
-    --text-2: #d4d4d8;
-    --muted: #a1a1aa;
-    --accent: #ff8a3d;
-    --accent-soft: rgba(255,138,61,0.14);
-    --ring: rgba(255,138,61,0.45);
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
-    --shadow-md: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -10px rgba(0,0,0,0.6);
-    --glass: rgba(14,14,16,0.76);
+    --bg: #0c0c0e;
+    --surface: #161618;
+    --surface-2: #1e1e21;
+    --line: rgba(255,255,255,.08);
+    --line-2: rgba(255,255,255,.16);
+    --text: #f5f5f4;
+    --text-2: #d6d3d1;
+    --muted: #a8a29e;
+    --accent: #ff8a4c;
+    --accent-2: #ff5d73;
+    --grad: linear-gradient(135deg, #ff8a4c 0%, #ff5d73 100%);
+    --ring: rgba(255,138,76,.5);
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 20px -12px rgba(0,0,0,.7);
+    --shadow-up: 0 2px 4px rgba(0,0,0,.35), 0 18px 36px -14px rgba(0,0,0,.85);
+    --glass: rgba(12,12,14,.8);
 
-    --c-sites: #ff8a4c;  --cs-sites: rgba(255,138,76,0.14);
-    --c-blog: #63d07a;   --cs-blog: rgba(99,208,122,0.13);
-    --c-yt: #ff6b6b;     --cs-yt: rgba(255,107,107,0.14);
-    --c-ebook: #5fb0f5;  --cs-ebook: rgba(95,176,245,0.14);
-    --c-app: #a48cff;    --cs-app: rgba(164,140,255,0.15);
-    --c-tools: #b4bac1;  --cs-tools: rgba(180,186,193,0.12);
-    --c-contact: #f783ac; --cs-contact: rgba(247,131,172,0.14);
+    --c-novel: #fb923c; --cs-novel: rgba(251,146,60,.14);
+    --c-sites: #fdba74; --cs-sites: rgba(253,186,116,.13);
+    --c-blog:  #4ade80; --cs-blog:  rgba(74,222,128,.12);
+    --c-yt:    #f87171; --cs-yt:    rgba(248,113,113,.14);
+    --c-ebook: #7cb4ff; --cs-ebook: rgba(124,180,255,.14);
+    --c-app:   #b69cff; --cs-app:   rgba(182,156,255,.15);
+    --c-tools: #c7c2bd; --cs-tools: rgba(199,194,189,.12);
+    --c-contact:#f9a8d4;--cs-contact:rgba(249,168,212,.14);
   }
 
   /* ================= BASE ================= */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 16px; line-height: 1.55;
-    letter-spacing: -0.01em;
-    word-break: keep-all;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    overflow-x: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: var(--font); font-size: 16px; line-height: 1.55; letter-spacing: -0.012em;
+    word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden;
     transition: background-color .25s ease, color .25s ease;
   }
-  a { color: inherit; }
-  button { font: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   svg.i { width: 1em; height: 1em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 10px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   }
-
-  .skip {
-    position: absolute; left: -9999px; top: 0; z-index: 300;
-    background: var(--text); color: var(--bg); padding: .6rem 1rem; border-radius: 10px; font-size: .85rem;
-  }
+  .skip { position: absolute; left: -9999px; top: 0; z-index: 300; background: var(--text); color: var(--bg); padding: .6rem 1rem; border-radius: 10px; font-size: .85rem; }
   .skip:focus { left: 1rem; top: 1rem; }
+  .shell { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(16px, 4.5vw, 40px); }
 
-  .shell { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+  /* ================= TOP ================= */
+  .glow { position: absolute; inset: 0 0 auto 0; height: 560px; pointer-events: none; z-index: 0; overflow: hidden; }
+  .glow::before, .glow::after { content: ""; position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+  .glow::before { width: 380px; height: 380px; left: -120px; top: -140px; background: #ffb38a; }
+  .glow::after  { width: 340px; height: 340px; right: -120px; top: -60px; background: #ff9db0; }
+  [data-theme="dark"] .glow::before { background: #7a2e0e; opacity: .45; }
+  [data-theme="dark"] .glow::after  { background: #6b1830; opacity: .45; }
+  .top { position: relative; z-index: 1; }
 
-  /* soft backdrop glow */
-  .glow {
-    position: absolute; inset: 0 0 auto 0; height: 560px; pointer-events: none; z-index: 0; overflow: hidden;
-  }
-  .glow::before, .glow::after {
-    content: ''; position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55;
-  }
-  .glow::before { width: 520px; height: 520px; left: -140px; top: -260px; background: radial-gradient(circle, rgba(247,103,7,.22), transparent 70%); }
-  .glow::after { width: 560px; height: 560px; right: -180px; top: -220px; background: radial-gradient(circle, rgba(103,65,217,.16), transparent 70%); }
-  [data-theme="dark"] .glow::before, [data-theme="dark"] .glow::after { opacity: .7; }
-
-  /* ================= TOP BAR ================= */
-  .topbar {
-    position: relative; z-index: 2;
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: 20px 0;
-  }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: .95rem; letter-spacing: -0.02em; }
-  .brand-mark {
-    width: 28px; height: 28px; border-radius: 9px; background: var(--text);
-    display: grid; place-items: center;
-  }
-  .brand-mark::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .site-label { font-weight: 500; color: var(--muted); font-size: .82rem; margin-left: 2px; }
-  .topbar-meta { display: flex; align-items: center; gap: 6px; }
-  .meta-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 11px; border-radius: 999px;
-    font-size: .8rem; font-weight: 500; color: var(--text-2); text-decoration: none;
-    transition: background-color .2s, color .2s;
-  }
-  .meta-link:hover { background: var(--surface-2); color: var(--text); }
-  .icon-btn {
-    width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line-strong);
-    background: var(--surface); display: inline-grid; place-items: center; cursor: pointer;
-    font-size: 1.05rem; color: var(--text-2); box-shadow: var(--shadow-sm);
-    transition: border-color .2s, color .2s, transform .2s;
-  }
-  .icon-btn:hover { color: var(--accent); border-color: var(--ring); transform: rotate(-12deg); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 0; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; letter-spacing: -.02em; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; box-shadow: 0 6px 14px -6px var(--accent); }
+  .brand-mark::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .pill-link { display: none; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; color: var(--text-2); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+  .pill-link:hover { border-color: var(--line-2); color: var(--text); }
+  @media (min-width: 720px) { .pill-link { display: inline-flex; } }
+  .icon-btn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+  .icon-btn svg { width: 18px; height: 18px; }
   .icon-btn .sun { display: none; }
   [data-theme="dark"] .icon-btn .sun { display: block; }
   [data-theme="dark"] .icon-btn .moon { display: none; }
 
-  /* ================= HERO ================= */
-  header.hero-head { position: relative; z-index: 1; padding: clamp(28px, 6vw, 72px) 0 clamp(24px, 4vw, 40px); }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 12px 6px 8px; border-radius: 999px;
-    border: 1px solid var(--line-strong); background: var(--surface);
-    font-size: .78rem; font-weight: 600; color: var(--text-2); box-shadow: var(--shadow-sm);
-  }
-  .eyebrow .pulse { width: 8px; height: 8px; border-radius: 50%; background: #2fb344; box-shadow: 0 0 0 3px rgba(47,179,68,.18); }
-  .site-title {
-    margin-top: 18px;
-    font-size: clamp(2.6rem, 9vw, 5.6rem);
-    font-weight: 800; line-height: .98; letter-spacing: -0.045em;
-    display: flex; align-items: flex-end; gap: .12em;
-  }
-  .accent-dot {
-    width: .16em; height: .16em; border-radius: 50%; background: var(--accent);
-    display: inline-block; margin-bottom: .14em; flex-shrink: 0;
-  }
-  .site-subtitle {
-    margin-top: 18px; max-width: 40em;
-    font-size: clamp(1rem, 1.8vw, 1.15rem); line-height: 1.7; color: var(--muted);
-  }
-  .site-subtitle em { font-style: normal; color: var(--text); font-weight: 600; }
+  .hero { padding: clamp(28px, 7vw, 64px) 0 clamp(20px, 4vw, 32px); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; color: var(--text-2); padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.5); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.45); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+  .title { margin-top: 18px; font-size: clamp(2.6rem, 11vw, 5rem); line-height: .98; font-weight: 900; letter-spacing: -.05em; }
+  .title .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { margin-top: 14px; max-width: 34em; font-size: clamp(1rem, 3.6vw, 1.12rem); color: var(--text-2); }
+  .lede b { color: var(--text); }
 
-  .stat-block { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .stat {
-    display: inline-flex; align-items: baseline; gap: 8px;
-    padding: 10px 16px; border-radius: 14px;
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  }
-  .stat b { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .stat span { font-size: .78rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+  .stats { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 640px; }
+  @media (min-width: 720px) { .stats { grid-template-columns: repeat(6, 1fr); max-width: none; } }
+  .stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 12px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease; }
+  .stat:hover { transform: translateY(-2px); border-color: var(--line-2); }
+  .stat b { font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--c, var(--text)); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .78rem; font-weight: 600; color: var(--muted); }
+  .visits { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--muted); }
+  .visits img { display: block; height: 20px; width: auto; border-radius: 5px; }
 
-  /* ================= STICKY BAR (nav + search) ================= */
-  .sticky {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--glass);
-    -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-  .sticky-inner { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
-  nav.chips { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
-  nav.chips::-webkit-scrollbar { display: none; }
-  nav.chips a {
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-    padding: 8px 13px; border-radius: 999px; text-decoration: none;
-    font-size: .86rem; font-weight: 600; color: var(--muted);
-    transition: background-color .2s, color .2s;
-  }
-  nav.chips a .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--muted)); opacity: .9; }
-  nav.chips a:hover { color: var(--text); background: var(--surface-2); }
-  nav.chips a.active { color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  /* ================= STICKY NAV ================= */
+  .sticky { position: sticky; top: 0; z-index: 50; background: var(--glass); -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line); }
+  .sticky-inner { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 8px; }
+  @media (min-width: 900px) { .sticky-inner { flex-direction: row; align-items: center; } }
+  .search { position: relative; display: flex; align-items: center; flex: 0 0 auto; }
+  @media (min-width: 900px) { .search { width: 320px; order: 2; } }
+  .search .s-ic { position: absolute; left: 14px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+  .search input { width: 100%; height: 42px; padding: 0 76px 0 40px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); font: inherit; font-size: .92rem; -webkit-appearance: none; appearance: none; }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .s-count { position: absolute; right: 44px; font-size: .75rem; font-weight: 700; color: var(--accent); }
+  .s-clear { position: absolute; right: 6px; width: 32px; height: 32px; border-radius: 9px; display: none; place-items: center; color: var(--muted); }
+  .s-clear.visible { display: grid; }
+  .s-clear svg { width: 16px; height: 16px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * clamp(16px, 4.5vw, 40px)); padding: 2px clamp(16px, 4.5vw, 40px); flex: 1 1 auto; }
+  @media (min-width: 900px) { .chips { margin: 0; padding: 2px 0; } }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips a { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 600; color: var(--text-2); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); transition: background .15s, color .15s, border-color .15s; }
+  .chips a .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .chips a:hover { border-color: var(--line-2); color: var(--text); }
+  .chips a.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .chips a.active .dot { background: var(--bg); }
 
-  .search-inner {
-    position: relative; display: flex; align-items: center; gap: 8px;
-    width: min(320px, 38vw);
-    padding: 0 10px 0 12px; height: 40px; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--line-strong);
-    transition: border-color .2s, box-shadow .2s, width .25s;
-  }
-  .search-inner:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .search-icon { color: var(--muted); font-size: 1rem; }
-  #searchInput {
-    flex: 1; min-width: 0; border: none; background: transparent; outline: none;
-    font-family: var(--font); font-size: .9rem; color: var(--text);
-  }
-  #searchInput::placeholder { color: var(--muted); }
-  #searchInput::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
-  .kbd-hint {
-    font-family: var(--font); font-size: .72rem; font-weight: 600; color: var(--muted);
-    border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; line-height: 1.5;
-  }
-  .search-count { font-size: .75rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
-  .clear-btn {
-    display: none; background: none; border: none; cursor: pointer; color: var(--muted);
-    width: 24px; height: 24px; border-radius: 6px; place-items: center; font-size: .95rem;
-  }
-  .clear-btn.visible { display: inline-grid; }
-  .clear-btn:hover { color: var(--text); background: var(--surface-2); }
-
-  /* ================= MAIN ================= */
-  main { position: relative; z-index: 1; padding: 32px 0 96px; display: grid; gap: 56px; }
-
-  .section { --c: var(--accent); --cs: var(--accent-soft); }
+  /* ================= SECTIONS ================= */
+  main { padding: 8px 0 40px; }
+  .section { padding-top: clamp(30px, 6vw, 48px); }
   .section.hidden { display: none; }
-  .s-sites   { --c: var(--c-sites);   --cs: var(--cs-sites); }
-  .s-blog    { --c: var(--c-blog);    --cs: var(--cs-blog); }
-  .s-youtube { --c: var(--c-yt);      --cs: var(--cs-yt); }
-  .s-ebook   { --c: var(--c-ebook);   --cs: var(--cs-ebook); }
-  .s-app     { --c: var(--c-app);     --cs: var(--cs-app); }
-  .s-tools   { --c: var(--c-tools);   --cs: var(--cs-tools); }
-  .s-contact, .s-about { --c: var(--c-contact); --cs: var(--cs-contact); }
-
-  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .section-badge {
-    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-    display: grid; place-items: center; font-size: 1.2rem;
-    background: var(--cs); color: var(--c);
-  }
-  .section-heading { display: flex; flex-direction: column; min-width: 0; }
-  .section-num { font-size: .72rem; font-weight: 700; letter-spacing: .12em; color: var(--c); font-variant-numeric: tabular-nums; }
-  .section-title { font-size: clamp(1.25rem, 2.4vw, 1.5rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.25; }
-  .section-count {
-    margin-left: auto; font-size: .78rem; font-weight: 600; color: var(--muted);
-    padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-    white-space: nowrap;
-  }
+  .sec-head { display: flex; align-items: center; gap: 12px; }
+  .sec-badge { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--cs); color: var(--c); flex-shrink: 0; }
+  .sec-badge svg { width: 20px; height: 20px; }
+  .sec-title { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .sec-num { font-size: .7rem; font-weight: 800; letter-spacing: .08em; color: var(--c); font-variant-numeric: tabular-nums; }
+  .sec-title h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.03em; }
+  .sec-count { margin-left: auto; font-size: .74rem; font-weight: 700; color: var(--muted); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+  .sec-lead { margin: 10px 0 14px; font-size: .9rem; color: var(--muted); }
+  .sub-label { margin: 18px 0 10px; font-size: .74rem; font-weight: 800; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+  .sec-lead + .sub-label { margin-top: 4px; }
 
   /* ================= CARDS ================= */
-  .card-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
-  .card-grid.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 14px 14px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; overflow: hidden; }
+  .card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); opacity: 0; transition: opacity .16s; }
+  a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-up); border-color: var(--line-2); }
+  a.card:hover::before { opacity: 1; }
+  a.card:active { transform: translateY(0) scale(.99); }
+  .card.static { border-style: dashed; box-shadow: none; background: transparent; }
+  .card.no-match, .tool.no-match, .novel.no-match { display: none; }
+  .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--cs); color: var(--c); flex-shrink: 0; }
+  .ic svg { width: 22px; height: 22px; }
+  .ic.glyph { font-size: 1.3rem; font-weight: 800; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif; }
+  .body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .nm { font-size: .98rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+  .ds { font-size: .84rem; color: var(--muted); line-height: 1.45; }
+  .latest { display: flex; align-items: center; gap: 6px; margin-top: 4px; min-width: 0; font-size: .78rem; color: var(--text-2); }
+  .latest[hidden] { display: none; }
+  .latest b { flex-shrink: 0; font-size: .62rem; font-weight: 800; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; background: var(--cs); color: var(--c); }
+  .latest .lt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; align-self: stretch; justify-content: space-between; }
+  .tag { font-size: .66rem; font-weight: 800; letter-spacing: .03em; padding: 3px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+  .tag.en { background: var(--cs-ebook); color: var(--c-ebook); }
+  .tag.ts { background: rgba(235,83,28,.12); color: #d9480f; }
+  [data-theme="dark"] .tag.ts { color: #ffa173; }
+  .tag.new { background: var(--grad); color: #fff; }
+  .tag.warn { background: rgba(202,138,4,.14); color: #a16207; }
+  [data-theme="dark"] .tag.warn { color: #facc15; }
+  .go { width: 18px; height: 18px; color: var(--muted); transition: transform .16s, color .16s; }
+  a.card:hover .go { color: var(--c); transform: translate(2px,-2px); }
 
-  .link-card {
-    position: relative; min-width: 0;
-    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
-    padding: 16px; border-radius: var(--radius);
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-    text-decoration: none; color: var(--text);
-    transition: transform .2s cubic-bezier(.2,.8,.3,1), box-shadow .2s, border-color .2s;
-  }
-  a.link-card:hover, a.link-card:focus-visible {
-    transform: translateY(-2px);
-    border-color: var(--c);
-    box-shadow: var(--shadow-md);
-  }
-  .link-card.no-match { display: none; }
+  /* ================= NOVELS ================= */
+  .novels { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 760px) { .novels { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+  .novel { display: flex; gap: 14px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+  .novel:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); border-color: var(--line-2); }
+  .cover { position: relative; flex: 0 0 auto; width: 92px; aspect-ratio: 3 / 4.2; border-radius: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 10px; color: #fff; overflow: hidden; box-shadow: 0 10px 20px -10px rgba(0,0,0,.45); }
+  .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), transparent 40%); pointer-events: none; }
+  .n1 .cover { background: radial-gradient(circle at 75% 20%, #f8c26a 0 14%, transparent 15%), linear-gradient(160deg, #7a1f1f 0%, #3b0d0d 100%); }
+  .n2 .cover { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.22) 0 20%, transparent 45%), linear-gradient(160deg, #2f6b5a 0%, #0f2a24 100%); }
+  .cv-k { font-size: 1.2rem; font-weight: 900; letter-spacing: -.04em; line-height: 1.05; }
+  .cv-s { font-size: .66rem; font-weight: 700; opacity: .85; }
+  .nbody { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .nplat { font-size: .72rem; font-weight: 800; color: var(--c); letter-spacing: .01em; }
+  .novel .nm { font-size: 1.02rem; }
+  .novel .ds { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ncta { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 800; color: var(--text); }
+  .ncta svg { width: 14px; height: 14px; color: var(--c); }
 
-  .card-icon {
-    width: 44px; height: 44px; border-radius: 12px;
-    display: grid; place-items: center; font-size: 1.3rem;
-    background: var(--cs); color: var(--c);
-    transition: transform .2s;
-  }
-  a.link-card:hover .card-icon { transform: scale(1.06); }
-  .card-icon.glyph { font-size: 1.15rem; font-weight: 800; }
+  /* ================= TOOLS ================= */
+  .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 640px) { .tools { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+  .tool { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); transition: border-color .15s, transform .15s; min-width: 0; }
+  .tool:hover { border-color: var(--line-2); transform: translateY(-1px); }
+  .tool svg { width: 18px; height: 18px; color: var(--c-tools); }
+  .tool span { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .tool b { font-size: .86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tool small { font-size: .72rem; color: var(--muted); }
 
-  .card-text { min-width: 0; }
-  .card-name {
-    font-size: .98rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35;
-    overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  }
-  .card-desc {
-    margin-top: 3px; font-size: .84rem; color: var(--muted); line-height: 1.45;
-    overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  }
-  .card-meta { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 8px; align-self: stretch; }
-  .tag {
-    font-size: .68rem; font-weight: 700; letter-spacing: .04em;
-    padding: 3px 8px; border-radius: 999px;
-    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
-    white-space: nowrap;
-  }
-  .tag.en { color: var(--c-ebook); background: var(--cs-ebook); border-color: transparent; }
-  .tag.ko { color: var(--c-blog); background: var(--cs-blog); border-color: transparent; }
-  .tag.warn { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
-  .card-arrow {
-    width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
-    color: var(--muted); font-size: .95rem; margin-top: auto;
-    transition: color .2s, background-color .2s, transform .2s;
-  }
-  a.link-card:hover .card-arrow { color: var(--c); background: var(--cs); transform: translate(1px, -1px); }
+  /* ================= CONTACT / ABOUT ================= */
+  .duo { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: clamp(30px, 6vw, 48px); }
+  @media (min-width: 860px) { .duo { grid-template-columns: 1fr 1.25fr; gap: 16px; } }
+  .panel { padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .panel h3 { font-size: .74rem; font-weight: 800; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+  .panel.about { background: var(--text); color: var(--bg); border-color: transparent; position: relative; overflow: hidden; }
+  .panel.about::after { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%; background: var(--grad); opacity: .55; filter: blur(30px); }
+  .panel.about h3 { color: inherit; opacity: .6; }
+  .panel.about .about-big { position: relative; font-size: 1.35rem; opacity: 1; font-weight: 900; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 10px; }
+  .panel.about p { position: relative; font-size: .9rem; opacity: .82; }
+  .about-tags { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .about-tags span { font-size: .74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; opacity: .75; }
+  .contact-addr { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .contact-note { margin-top: 6px; font-size: .86rem; color: var(--muted); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border-radius: 12px; font-size: .88rem; font-weight: 700; border: 1px solid var(--line-2); background: var(--surface); }
+  .btn svg { width: 16px; height: 16px; }
+  .btn.primary { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 8px 18px -10px var(--accent); }
 
-  .link-card.static { background: transparent; border-style: dashed; border-color: var(--line-strong); box-shadow: none; }
-  .link-card.static .card-icon { filter: saturate(.6); }
-
-
-  /* latest post line (blog cards) */
-  .card-latest {
-    margin-top: 8px; display: flex; align-items: center; gap: 6px; min-width: 0;
-    font-size: .8rem; color: var(--text-2);
-  }
-  .card-latest[hidden] { display: none; }
-  .card-latest .new {
-    flex-shrink: 0; font-size: .66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-    background: var(--cs); color: var(--c);
-  }
-  .card-latest .lt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-
-  /* visitor counter */
-  .stat.counter { align-items: center; gap: 10px; }
-  .stat.counter img { display: block; height: 20px; width: auto; border-radius: 4px; }
-
-  /* ================= FEATURED ================= */
-  .featured-section { --c: var(--accent); --cs: var(--accent-soft); }
-  .hero {
-    position: relative; overflow: hidden; isolation: isolate;
-    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch;
-    border-radius: 24px; text-decoration: none;
-    background: #141416; color: #f4f4f5;
-    box-shadow: 0 20px 50px -24px rgba(24,24,27,.55);
-    transition: transform .25s cubic-bezier(.2,.8,.3,1), box-shadow .25s;
-  }
-  [data-theme="dark"] .hero { background: #1b1b1f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 20px 50px -24px rgba(0,0,0,.8); }
-  .hero::before {
-    content: ''; position: absolute; z-index: -1; inset: -40% -10% auto auto; width: 70%; height: 180%;
-    background: radial-gradient(closest-side, rgba(247,103,7,.45), transparent), radial-gradient(closest-side at 70% 80%, rgba(132,94,247,.35), transparent);
-    filter: blur(30px); opacity: .9;
-  }
-  .hero:hover { transform: translateY(-3px); box-shadow: 0 28px 60px -24px rgba(24,24,27,.6); }
-  .hero-main { display: flex; align-items: center; gap: 20px; padding: clamp(22px, 4vw, 40px); }
-  .featured-icon {
-    width: 60px; height: 60px; border-radius: 18px; flex-shrink: 0;
-    display: grid; place-items: center; font-size: 1.6rem; color: #fff;
-    background: linear-gradient(140deg, #ff8a3d, #e8590c);
-    box-shadow: 0 8px 20px -6px rgba(232,89,12,.7);
-  }
-  .featured-label { font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,244,245,.6); }
-  .featured-name { margin-top: 2px; font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
-  .featured-url { margin-top: 6px; font-size: .88rem; color: rgba(244,244,245,.62); }
-  .featured-arrow {
-    margin-left: auto; width: 44px; height: 44px; border-radius: 999px; flex-shrink: 0;
-    display: grid; place-items: center; font-size: 1.2rem;
-    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
-    transition: transform .25s, background-color .25s;
-  }
-  .hero:hover .featured-arrow { background: #f76707; border-color: transparent; transform: translate(2px, -2px); }
-  .hero-side {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
-    background: rgba(255,255,255,.08); border-left: 1px solid rgba(255,255,255,.08);
-  }
-  .hero-side div {
-    display: flex; flex-direction: column; justify-content: center; gap: 2px;
-    padding: 18px 24px; background: rgba(20,20,22,.72);
-  }
-  [data-theme="dark"] .hero-side div { background: rgba(27,27,31,.78); }
-  .hero-side b { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .hero-side span { font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,244,245,.58); }
-
-  /* ================= CONTACT & ABOUT ================= */
-  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px 24px; }
-  .panel {
-    height: 100%; padding: clamp(20px, 3vw, 28px); border-radius: 20px;
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-    display: flex; flex-direction: column; gap: 14px;
-  }
-  .contact-label { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
-  .contact-addr { font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 750; letter-spacing: -0.03em; overflow-wrap: anywhere; }
-  .contact-note { font-size: .9rem; color: var(--muted); line-height: 1.65; }
-  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
-  .action-btn {
-    display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px;
-    border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface);
-    font-size: .88rem; font-weight: 650; color: var(--text); text-decoration: none; cursor: pointer;
-    transition: background-color .2s, border-color .2s, color .2s, transform .15s;
-  }
-  .action-btn:hover { border-color: var(--text); }
-  .action-btn:active { transform: scale(.98); }
-  .action-btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .action-btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .about-panel h3 { font-size: .8rem; font-weight: 800; letter-spacing: .16em; color: var(--c); }
-  .about-panel p { font-size: .95rem; line-height: 1.85; color: var(--text-2); }
-  .about-panel b { color: var(--text); }
-  .about-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .about-tags span {
-    font-size: .78rem; font-weight: 600; color: var(--text-2);
-    padding: 5px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line);
-  }
-
-  /* ================= NO RESULTS ================= */
-  .no-results {
-    display: none; text-align: center; padding: 56px 16px;
-    color: var(--muted); font-size: .95rem;
-    border: 1px dashed var(--line-strong); border-radius: 20px;
-  }
+  .no-results { display: none; text-align: center; padding: 48px 16px; color: var(--muted); font-size: .95rem; }
   .no-results.visible { display: block; }
 
-  /* ================= FOOTER ================= */
-  footer {
-    position: relative; z-index: 1;
-    border-top: 1px solid var(--line);
-    padding: 28px 0 40px;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px;
-  }
-  .footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; }
-  .footer-meta { font-size: .8rem; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+  .f-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text); }
+  .f-brand .brand-mark { width: 22px; height: 22px; border-radius: 7px; box-shadow: none; }
+  .f-brand .brand-mark::after { width: 7px; height: 7px; }
+  .f-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .f-links a:hover { color: var(--text); }
 
-  /* ================= ENTRANCE ================= */
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  header.hero-head > *, main > * { animation: rise .6s cubic-bezier(.2,.8,.3,1) both; }
-  header.hero-head > :nth-child(2) { animation-delay: .04s; }
-  header.hero-head > :nth-child(3) { animation-delay: .08s; }
-  header.hero-head > :nth-child(4) { animation-delay: .12s; }
-  main > :nth-child(1) { animation-delay: .14s; }
-  main > :nth-child(2) { animation-delay: .18s; }
-  main > :nth-child(n+3) { animation-delay: .22s; }
-
-  /* ================= RESPONSIVE ================= */
-  @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-side { grid-template-columns: repeat(4, 1fr); border-left: none; border-top: 1px solid rgba(255,255,255,.08); }
-    .hero-side div { padding: 14px 18px; }
-    .duo { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 720px) {
-    .topbar-meta .opt { display: none; }
-    .site-label { display: none; }
-    .sticky-inner { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 0 8px; }
-    .search-inner { width: 100%; order: -1; }
-    .kbd-hint { display: none; }
-    nav.chips { margin: 0 calc(-1 * clamp(18px, 4vw, 40px)); padding: 0 clamp(18px, 4vw, 40px); }
-    main { gap: 44px; padding-top: 24px; }
-    .card-grid, .card-grid.wide { grid-template-columns: 1fr; gap: 10px; }
-    .link-card { padding: 14px; gap: 12px; }
-    .card-icon { width: 42px; height: 42px; }
-    .card-meta { flex-direction: row; align-items: center; align-self: center; }
-    .card-meta .tag { display: none; }
-    .card-arrow { margin-top: 0; }
-    .section-count { font-size: .72rem; padding: 4px 9px; }
-    .hero-main { gap: 14px; }
-    .featured-icon { width: 50px; height: 50px; border-radius: 15px; font-size: 1.35rem; }
-    .featured-arrow { width: 38px; height: 38px; }
-    .hero-side { grid-template-columns: repeat(2, 1fr); }
-    .stat { padding: 8px 13px; }
-    .stat b { font-size: 1.15rem; }
-  }
-  @media (max-width: 420px) {
-    .section-header { flex-wrap: wrap; }
-    .section-count { margin-left: 52px; }
-  }
+  .to-top { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--text); color: var(--bg); box-shadow: var(--shadow-up); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top svg { width: 18px; height: 18px; transform: rotate(-45deg); }
 </style>
 </head>
 <body>
@@ -524,507 +322,481 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect width="16" height="12" x="4" y="8" rx="3"/><path d="M12 8V4M8 4h8"/><path d="M9 13v2M15 13v2"/><path d="M2 14h2M20 14h2"/></symbol>
+    <symbol id="i-smart" viewBox="0 0 24 24"><rect width="12" height="20" x="6" y="2" rx="2.5"/><path d="M10 6h4"/><circle cx="12" cy="17" r="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M12.67 19a2 2 0 0 0 1.42-.59l6.17-6.17a6 6 0 0 0-8.49-8.49L5.6 9.92A2 2 0 0 0 5 11.33V19z"/><path d="M16 8 2 22M17.5 15H9"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
   </defs>
 </svg>
+
 
 <a class="skip" href="#mainGrid">본문으로 건너뛰기</a>
 
 <div class="glow" aria-hidden="true"></div>
 
-<div class="shell">
-  <div class="topbar">
-    <a class="brand" href="#top" id="top" aria-label="chomibinine 맨 위로">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>chomibinine</span>
-      <span class="site-label">Digital Hub / 디지털 허브</span>
-    </a>
-    <div class="topbar-meta">
-      <a class="meta-link opt" href="mailto:chomibinine@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>chomibinine@gmail.com</a>
-      <a class="meta-link opt" href="https://github.com/chomibinine" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
-      <a class="meta-link opt" href="https://chomibinine.vercel.app/" target="_blank" rel="noopener">chomibinine.vercel.app</a>
-      <button class="icon-btn" id="themeToggle" type="button" title="다크/라이트 모드 전환" aria-label="다크/라이트 모드 전환">
-        <svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        <svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg>
-      </button>
+<div class="top">
+  <div class="shell">
+    <div class="topbar">
+      <a class="brand" href="#top" id="top" aria-label="chomibinine 맨 위로">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>chomibinine</span>
+      </a>
+      <div class="top-actions">
+        <a class="pill-link" href="https://chomibinine.vercel.app/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>메인 홈페이지</a>
+        <a class="pill-link" href="https://github.com/chomibinine" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+        <button class="icon-btn" id="themeToggle" type="button" title="다크/라이트 모드 전환" aria-label="다크/라이트 모드 전환">
+          <svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
     </div>
-  </div>
 
-  <header class="hero-head">
-    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>2026.12.18 기준</p>
-    <h1 class="site-title">CHOMIBININE<span class="accent-dot" aria-hidden="true"></span></h1>
-    <p class="site-subtitle">
-      글을 쓰고, 사이트를 만들고, 매일 아침 블로그에 새 글을 올립니다.
-      <em>사이트 4곳 · 블로그 5곳 · 유튜브 3채널 · 전자책 · 앱</em>까지 한 페이지에 모았습니다.
-    </p>
-    <div class="stat-block">
-      <div class="stat"><b>04</b><span>Sites</span></div>
-      <div class="stat"><b>05</b><span>Blogs</span></div>
-      <div class="stat"><b>03</b><span>Channels</span></div>
-      <div class="stat"><b>04</b><span>Apps</span></div>
-      <div class="stat counter" title="hits.sh 방문자 카운터 (오늘 / 전체)"><span>방문자</span><img src="https://hits.sh/chomibinine.github.io.svg?view=today-total&amp;style=flat-square&amp;label=today%20%2F%20total&amp;color=e8590c" alt="방문자 수 (오늘 / 전체)" height="20" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></div>
-    </div>
-  </header>
+    <header class="hero">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>2026.12.23 업데이트</p>
+      <h1 class="title">CHOMI<span class="g">BININE</span></h1>
+      <p class="lede">
+        글을 쓰고, 사이트를 만들고, 매일 새 글을 올립니다.
+        <b>웹소설부터 블로그·유튜브·전자책·앱까지</b> 한 페이지에 모았어요.
+      </p>
+      <div class="stats" aria-label="한눈에 보기">
+        <a class="stat" href="#novel" style="--c:var(--c-novel)"><b>2</b><span>웹소설</span></a>
+        <a class="stat" href="#sites" style="--c:var(--c-sites)"><b>4</b><span>사이트</span></a>
+        <a class="stat" href="#blog" style="--c:var(--c-blog)"><b>7</b><span>블로그</span></a>
+        <a class="stat" href="#youtube" style="--c:var(--c-yt)"><b>4</b><span>유튜브</span></a>
+        <a class="stat" href="#ebook" style="--c:var(--c-ebook)"><b>5</b><span>전자책</span></a>
+        <a class="stat" href="#app" style="--c:var(--c-app)"><b>4</b><span>앱</span></a>
+      </div>
+      <p class="visits" title="hits.sh 방문자 카운터 (오늘 / 전체)">방문자 <img src="https://hits.sh/chomibinine.github.io.svg?view=today-total&amp;style=flat-square&amp;label=today%20%2F%20total&amp;color=e8590c" alt="방문자 수 (오늘 / 전체)" height="20" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></p>
+    </header>
+  </div>
 </div>
 
 <div class="sticky">
   <div class="shell sticky-inner">
+    <div class="search" role="search">
+      <svg class="i s-ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="searchInput" placeholder="검색 — 사국지, 휴머노이드, 사자성어…" autocomplete="off" aria-label="링크 검색">
+      <span class="s-count" id="searchCount" aria-live="polite"></span>
+      <button class="s-clear" id="clearBtn" type="button" aria-label="검색어 지우기"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
     <nav class="chips" aria-label="섹션 이동">
-      <a href="#sites" style="--c:var(--c-sites)"><span class="dot" aria-hidden="true"></span>내 사이트</a>
+      <a href="#novel" style="--c:var(--c-novel)"><span class="dot" aria-hidden="true"></span>웹소설</a>
+      <a href="#sites" style="--c:var(--c-sites)"><span class="dot" aria-hidden="true"></span>사이트</a>
       <a href="#blog" style="--c:var(--c-blog)"><span class="dot" aria-hidden="true"></span>블로그</a>
       <a href="#youtube" style="--c:var(--c-yt)"><span class="dot" aria-hidden="true"></span>유튜브</a>
       <a href="#ebook" style="--c:var(--c-ebook)"><span class="dot" aria-hidden="true"></span>전자책</a>
       <a href="#app" style="--c:var(--c-app)"><span class="dot" aria-hidden="true"></span>앱</a>
       <a href="#tools" style="--c:var(--c-tools)"><span class="dot" aria-hidden="true"></span>도구</a>
-      <a href="#contact" style="--c:var(--c-contact)"><span class="dot" aria-hidden="true"></span>Contact</a>
+      <a href="#contact" style="--c:var(--c-contact)"><span class="dot" aria-hidden="true"></span>연락</a>
     </nav>
-    <div class="search-inner" role="search">
-      <svg class="i search-icon" aria-hidden="true"><use href="#i-search"/></svg>
-      <input type="search" id="searchInput" placeholder="전체 검색 — 사자성어, 사주, 전자책…" autocomplete="off" aria-label="링크 검색">
-      <kbd class="kbd-hint">/</kbd>
-      <span class="search-count" id="searchCount" aria-live="polite"></span>
-      <button class="clear-btn" id="clearBtn" type="button" aria-label="검색어 지우기"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    </div>
   </div>
 </div>
 
 <div class="shell">
   <main id="mainGrid">
 
-    <!-- 00 메인 홈페이지 -->
-    <div class="section featured-section" id="home">
-      <div class="section-header">
-        <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-home"/></svg></span>
-        <div class="section-heading">
-          <span class="section-num">00</span>
-          <span class="section-title">메인 홈페이지</span>
+    <section id="novel" class="section" style="--c:var(--c-novel);--cs:var(--cs-novel)" aria-labelledby="t-novel">
+      <header class="sec-head">
+        <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-feather"/></svg></span>
+        <div class="sec-title">
+          <span class="sec-num">01</span>
+          <h2 id="t-novel">웹소설</h2>
         </div>
-        <span class="section-count">Main</span>
-      </div>
-      <a href="https://chomibinine.vercel.app/" target="_blank" rel="noopener" class="hero"
-         data-name="chomibinine 초미비니 메인 홈페이지 home main 허브 digital hub"
-         data-desc="메인 홈페이지 · 디지털 허브">
-        <div class="hero-main">
-          <div class="featured-icon" aria-hidden="true"><svg class="i"><use href="#i-home"/></svg></div>
-          <div>
-            <p class="featured-label">Main Homepage</p>
-            <p class="featured-name">CHOMIBININE</p>
-            <p class="featured-url">chomibinine.vercel.app</p>
-          </div>
-          <span class="featured-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
-        </div>
-        <div class="hero-side" aria-hidden="true">
-          <div><b>4</b><span>Sites</span></div>
-          <div><b>5</b><span>Blogs</span></div>
-          <div><b>3</b><span>YouTube</span></div>
-          <div><b>4</b><span>Play Apps</span></div>
-        </div>
-      </a>
-    </div>
-
-    <!-- 01 내 사이트 -->
-    <section id="sites" class="section s-sites" aria-labelledby="t-sites">
-      <div class="section-header">
-        <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span>
-        <div class="section-heading">
-          <span class="section-num">01</span>
-          <span class="section-title" id="t-sites">내 사이트</span>
-        </div>
-        <span class="section-count">4 Sites</span>
-      </div>
-      <div class="card-grid wide">
-        <a href="https://knowledge-root.vercel.app/" target="_blank" rel="noopener" class="link-card"
-           data-name="지식뿌리 knowledge root 지식 포털 한자 사자성어 속담 국어 문법 문학 어휘 영단어 수학"
-           data-desc="국어·영어·한자·수학을 어원과 원리로 — 15개 학습 모듈">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-sprout"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">지식뿌리 (Knowledge Root)</p>
-            <p class="card-desc">암기 말고 뿌리부터 — 15개 학습 모듈 · 칼럼 48편</p>
-          </div>
-          <div class="card-meta"><span class="tag">Site</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <span class="sec-count">2 작품 · 연재 중</span>
+      </header>
+      <p class="sec-lead">지금 연재 중인 이야기. 둘 다 무료로 1화부터 읽을 수 있어요.</p>
+      <div class="novels">
+        <a href="https://www.joara.com/book/1903856" target="_blank" rel="noopener" class="novel n1"
+           data-name="사국지 ai 참모들과 삼국지에 나라를 세웠다 웹소설 조아라 joara 삼국지 대체역사 판타지 건국 코미디">
+          <span class="cover" aria-hidden="true"><span class="cv-k">사국지</span><span class="cv-s">四國志</span></span>
+          <span class="nbody">
+            <span class="nplat">조아라 · 무료 연재 · 판타지</span>
+            <span class="nm">사국지: AI 참모들과 삼국지에 나라를 세웠다</span>
+            <span class="ds">눈을 떠 보니 서기 195년, 작은 성 운성의 성주. 위·촉·오 사이에서 AI 참모들과 네 번째 나라를 세운다.</span>
+            <span class="ncta">작품 보러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
         </a>
-        <a href="https://destinyroot.vercel.app/" target="_blank" rel="noopener" class="link-card"
-           data-name="운명뿌리 destiny root 사주 궁합 토정비결 점성술 타로 관상 운세"
-           data-desc="사주·궁합·토정비결·점성술·타로·관상 — 6가지 운세 도구">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">운명뿌리 (Destiny Root)</p>
-            <p class="card-desc">사주·궁합·토정비결·타로·관상 — 운세 도구 6종</p>
-          </div>
-          <div class="card-meta"><span class="tag">Site</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a href="https://destinynote.vercel.app/" target="_blank" rel="noopener" class="link-card"
-           data-name="운명노트 destiny note 사주명리 정밀 분석 사주팔자 명리학"
-           data-desc="사주명리 정밀 분석 — 팔자의 구조를 해체하다">
-          <div class="card-icon glyph" aria-hidden="true">命</div>
-          <div class="card-text">
-            <p class="card-name">운명노트 (Destiny Note)</p>
-            <p class="card-desc">사주명리 정밀 분석 — 팔자의 구조를 해체하다</p>
-          </div>
-          <div class="card-meta"><span class="tag">Site</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a href="https://soomgyeol.vercel.app/" target="_blank" rel="noopener" class="link-card"
-           data-name="숨결 pro soomgyeol 외출 날씨 미세먼지 초미세먼지 오존 건강 알레르기 천식"
-           data-desc="오늘 나가도 될까요? — 실시간 공기질·건강 조건별 외출 코칭">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-wind"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">숨결 Pro</p>
-            <p class="card-desc">미세먼지·오존·건강 조건별 외출 코칭 + 매거진</p>
-          </div>
-          <div class="card-meta"><span class="tag">Site</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://www.munpia.com/novel/detail/636337" target="_blank" rel="noopener" class="novel n2"
+           data-name="멸망 d-180 폐건물 샀더니 대한민국이 세 들어옴 웹소설 문피아 munpia 현대판타지 경매 부동산 아포칼립스 사이다">
+          <span class="cover" aria-hidden="true"><span class="cv-k">D-180</span><span class="cv-s">멸망 건물주</span></span>
+          <span class="nbody">
+            <span class="nplat">문피아 · 무료 연재 · 현대판타지 · 매일</span>
+            <span class="nm">멸망 D-180, 폐건물 샀더니 대한민국이 세 들어옴</span>
+            <span class="ds">나한테만 보이는 '멸망 후 감정가'. 열두 번 유찰된 폐광 하나로, 180일 뒤 대한민국을 세입자로 받는다.</span>
+            <span class="ncta">작품 보러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
         </a>
       </div>
     </section>
-
-    <!-- 02 블로그 -->
-    <section id="blog" class="section s-blog" aria-labelledby="t-blog">
-      <div class="section-header">
-        <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-pen"/></svg></span>
-        <div class="section-heading">
-          <span class="section-num">02</span>
-          <span class="section-title" id="t-blog">블로그</span>
+    <section id="sites" class="section" style="--c:var(--c-sites);--cs:var(--cs-sites)" aria-labelledby="t-sites">
+      <header class="sec-head">
+        <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span>
+        <div class="sec-title">
+          <span class="sec-num">02</span>
+          <h2 id="t-sites">내 사이트</h2>
         </div>
-        <span class="section-count">5 Blogs · 매일 08:30</span>
-      </div>
-      <div class="card-grid">
-        <a href="https://oesinteolgi.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="oesinteolgi"
-           data-name="외신털기 블로그 외신 글로벌 경제 테크 시사 뉴스 로이터 AFP"
-           data-desc="Reuters·AFP 1차 보도로 읽는 글로벌 경제·테크·시사">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-news"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">외신털기</p>
-            <p class="card-desc">글로벌 경제·테크·시사 — 외신 1차 보도 브리핑</p>
-            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
-          </div>
-          <div class="card-meta"><span class="tag">Blog</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <span class="sec-count">4 Sites</span>
+      </header>
+      <p class="sec-lead">직접 만든 학습·운세·생활 사이트.</p>
+      <div class="grid">
+        <a href="https://knowledge-root.vercel.app/" target="_blank" rel="noopener" class="card"
+           data-name="지식뿌리 knowledge root 지식 포털 한자 사자성어 속담 국어 문법 문학 어휘 영단어 수학 수학에게 물어봐 칼럼">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-sprout"/></svg></span>
+          <span class="body">
+            <span class="nm">지식뿌리 (Knowledge Root)</span>
+            <span class="ds">암기 말고 뿌리부터 — 학습 모듈 20개 · 칼럼 67편 · 『수학에게 물어봐』 4권 본문 전체</span>
+          </span>
+          <span class="meta"><span class="tag ">Site</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://asinayotv.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="asinayotv"
-           data-name="아시나요티비 asinayotv 블로그 상식 과학 역사 생활 지식"
-           data-desc="상식·과학·역사·생활 지식 — '혹시 이거 아시나요?'">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-bulb"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">아시나요티비</p>
-            <p class="card-desc">상식·과학·역사·생활 지식</p>
-            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
-          </div>
-          <div class="card-meta"><span class="tag">Blog</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://destinyroot.vercel.app/" target="_blank" rel="noopener" class="card"
+           data-name="운명뿌리 destiny root 사주 궁합 토정비결 점성술 타로 관상 운세">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></span>
+          <span class="body">
+            <span class="nm">운명뿌리 (Destiny Root)</span>
+            <span class="ds">사주·궁합·토정비결·점성술·타로·관상 — 운세 도구 6종</span>
+          </span>
+          <span class="meta"><span class="tag ">Site</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://destinyroot.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="destinyroot"
-           data-name="DestinyRoot destinyroot 데스티니노트 destiny note blog english 글로벌 영어 사주 명리 동서양 운세 띠별 별자리 tarot horoscope saju"
-           data-desc="English — 글로벌 사주·동서양 운세 블로그">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-globe"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">DestinyRoot</p>
-            <p class="card-desc">English · 글로벌 사주·동서양 운세</p>
-            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
-          </div>
-          <div class="card-meta"><span class="tag en">EN</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://destinynote.vercel.app/" target="_blank" rel="noopener" class="card"
+           data-name="운명노트 destiny note 사주명리 정밀 분석 사주팔자 명리학">
+          <span class="ic glyph" aria-hidden="true">命</span>
+          <span class="body">
+            <span class="nm">운명노트 (Destiny Note)</span>
+            <span class="ds">사주명리 정밀 분석 — 팔자의 구조를 해체하다</span>
+          </span>
+          <span class="meta"><span class="tag ">Site</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://destinote.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="destinote"
-           data-name="운명노트 destinote 블로그 한국어 명리학 에세이 역사 인물 사주 풀이 대운"
-           data-desc="한국어 — 명리학 에세이 &amp; 역사·인물 사주 풀이">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-notebook"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">운명노트</p>
-            <p class="card-desc">한국어 · 명리학 에세이·인물 사주</p>
-            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
-          </div>
-          <div class="card-meta"><span class="tag ko">KO</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a href="https://beyondtheexam.blogspot.com/" target="_blank" rel="noopener" class="link-card" data-feed="beyondtheexam"
-           data-name="시험엔 안 나오는데 beyond the exam 블로그 교과서 밖 호기심 과학 인문 언어"
-           data-desc="교과서 밖 호기심 — 과학·인문·언어 스토리">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-compass"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">시험엔 안 나오는데</p>
-            <p class="card-desc">교과서 밖 호기심 — 과학·인문·언어 스토리</p>
-            <p class="card-latest" hidden><span class="new">최신 글</span><span class="lt"></span></p>
-          </div>
-          <div class="card-meta"><span class="tag">Blog</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://soomgyeol.vercel.app/" target="_blank" rel="noopener" class="card"
+           data-name="숨결 pro soomgyeol 외출 날씨 미세먼지 초미세먼지 오존 건강 알레르기 천식">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-wind"/></svg></span>
+          <span class="body">
+            <span class="nm">숨결 Pro</span>
+            <span class="ds">오늘 나가도 될까? 미세먼지·오존·건강 조건별 외출 코칭 + 매거진</span>
+          </span>
+          <span class="meta"><span class="tag ">Site</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </section>
-
-    <!-- 03 유튜브 -->
-    <section id="youtube" class="section s-youtube" aria-labelledby="t-youtube">
-      <div class="section-header">
-        <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>
-        <div class="section-heading">
-          <span class="section-num">03</span>
-          <span class="section-title" id="t-youtube">유튜브</span>
+    <section id="blog" class="section" style="--c:var(--c-blog);--cs:var(--cs-blog)" aria-labelledby="t-blog">
+      <header class="sec-head">
+        <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-pen"/></svg></span>
+        <div class="sec-title">
+          <span class="sec-num">03</span>
+          <h2 id="t-blog">블로그</h2>
         </div>
-        <span class="section-count">3 Channels</span>
+        <span class="sec-count">7 Blogs</span>
+      </header>
+      <p class="sec-lead">구글 블로그 다섯 곳에 티스토리 두 곳이 새로 합류했어요.</p>
+      <p class="sub-label">Google 블로그 · 매일 새 글</p>
+      <div class="grid">
+        <a href="https://oesinteolgi.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="oesinteolgi"
+           data-name="외신털기 블로그 외신 해외 언론 글로벌 경제 테크 시사 뉴스 한국">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-news"/></svg></span>
+          <span class="body">
+            <span class="nm">외신털기</span>
+            <span class="ds">해외 언론 원문으로 읽는 글로벌 이슈와 한국 이야기</span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
+          </span>
+          <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://asinayotv.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="asinayotv"
+           data-name="아시나요티비 asinayotv 블로그 상식 과학 역사 생활 지식">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-bulb"/></svg></span>
+          <span class="body">
+            <span class="nm">아시나요티비</span>
+            <span class="ds">&quot;혹시 이거 아시나요?&quot; 상식·과학·역사·생활 지식</span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
+          </span>
+          <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://destinyroot.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="destinyroot"
+           data-name="DestinyRoot destinyroot blog english 글로벌 영어 사주 명리 동서양 운세 띠별 별자리 tarot horoscope saju">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-globe"/></svg></span>
+          <span class="body">
+            <span class="nm">DestinyRoot</span>
+            <span class="ds">English · 글로벌 사주·동서양 운세</span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
+          </span>
+          <span class="meta"><span class="tag en">EN</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://destinote.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="destinote"
+           data-name="운명노트 destinote 블로그 한국어 명리학 에세이 역사 인물 사주 풀이 대운">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-notebook"/></svg></span>
+          <span class="body">
+            <span class="nm">운명노트</span>
+            <span class="ds">명리학 에세이 · 역사 인물 사주 풀이</span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
+          </span>
+          <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://beyondtheexam.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="beyondtheexam"
+           data-name="시험엔 안 나오는데 beyond the exam 블로그 교과서 밖 호기심 과학 인문 언어">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-compass"/></svg></span>
+          <span class="body">
+            <span class="nm">시험엔 안 나오는데</span>
+            <span class="ds">교과서 밖 호기심 — 과학·인문·언어 이야기</span>
+            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
+          </span>
+          <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
       </div>
-      <div class="card-grid">
-        <a href="https://www.youtube.com/@asinayotv" target="_blank" rel="noopener" class="link-card"
-           data-name="아시나요tv asinayotv 유튜브 채널 상식 쇼츠"
-           data-desc="신기한 상식 쇼츠 — '혹시 이거 아시나요?'">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">아시나요TV</p>
-            <p class="card-desc">신기한 상식 쇼츠 · @asinayotv</p>
-          </div>
-          <div class="card-meta"><span class="tag">YT</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+      <p class="sub-label">티스토리 · NEW</p>
+      <div class="grid">
+        <a href="https://robotchulgeun.tistory.com/" target="_blank" rel="noopener" class="card"
+           data-name="로봇 출근 일지 robotchulgeun 티스토리 tistory 휴머노이드 피지컬 ai 로봇 아틀라스 공장 자동화">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-bot"/></svg></span>
+          <span class="body">
+            <span class="nm">로봇 출근 일지</span>
+            <span class="ds">휴머노이드·피지컬 AI가 공장으로 출근하는 현장, 쉽게 숫자로</span>
+          </span>
+          <span class="meta"><span class="tag ts">Tistory</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://www.youtube.com/@JoahaeEnglish" target="_blank" rel="noopener" class="link-card"
-           data-name="좋아해영어 joahaeenglish 유튜브 채널 영어 쇼츠 상황극 로맨스"
-           data-desc="영어 대사로 익히는 로맨스·상황극 쇼츠">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">좋아해영어</p>
-            <p class="card-desc">영어 대사 로맨스·상황극 쇼츠</p>
-          </div>
-          <div class="card-meta"><span class="tag">YT</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a href="https://youtube.com/channel/UCSoH_jSqgHNzClPuSGT3vjg?si=I075P22V2lABMiy8" target="_blank" rel="noopener" class="link-card"
-           data-name="운명뿌리 유튜브 채널 명리학 역사 인물 사주 대운"
-           data-desc="명리학으로 읽는 역사·인물 사주 — 운명뿌리">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-film"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">운명뿌리</p>
-            <p class="card-desc">명리학으로 읽는 역사·인물 사주</p>
-          </div>
-          <div class="card-meta"><span class="tag">YT</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://digitalbaekseo.tistory.com/" target="_blank" rel="noopener" class="card"
+           data-name="디지털생활백서 digitalbaekseo 티스토리 tistory 스마트폰 앱 pc 인터넷 보안 백업 저장공간">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-smart"/></svg></span>
+          <span class="body">
+            <span class="nm">디지털생활백서</span>
+            <span class="ds">스마트폰·앱·PC를 더 쉽고 안전하게 — 단계별 생활 가이드</span>
+          </span>
+          <span class="meta"><span class="tag ts">Tistory</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </section>
-
-    <!-- 04 전자책 -->
-    <section id="ebook" class="section s-ebook" aria-labelledby="t-ebook">
-      <div class="section-header">
-        <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>
-        <div class="section-heading">
-          <span class="section-num">04</span>
-          <span class="section-title" id="t-ebook">전자책</span>
+    <section id="youtube" class="section" style="--c:var(--c-yt);--cs:var(--cs-yt)" aria-labelledby="t-youtube">
+      <header class="sec-head">
+        <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>
+        <div class="sec-title">
+          <span class="sec-num">04</span>
+          <h2 id="t-youtube">유튜브</h2>
         </div>
-        <span class="section-count">필명 초비담 · 브랜드 초미비니</span>
-      </div>
-      <div class="card-grid wide">
-        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480N250325010?LINK=NVE" target="_blank" rel="noopener" class="link-card" title="초비담 · 교보eBook · ISBN 979-11-4212-396-2"
-           data-name="초미비니의 비밀과외 노트 문학 개념편 초비담 전자책 교보문고 국어 문학"
-           data-desc="문학 개념을 초미·비니 대화로 — 교보eBook 4,500원">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">초미비니의 비밀과외 노트 : 문학 개념편</p>
-            <p class="card-desc">교보eBook · 4,500원</p>
-          </div>
-          <div class="card-meta"><span class="tag">eBook</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <span class="sec-count">4 Channels</span>
+      </header>
+      <p class="sec-lead">블로그 글이 영상이 되는 곳.</p>
+      <div class="grid">
+        <a href="https://www.youtube.com/@aibiseohoeui" target="_blank" rel="noopener" class="card"
+           data-name="ai 비서회의 aibiseohoeui 유튜브 채널 ai 비서 예측 리그 롱폼 시상식">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-users"/></svg></span>
+          <span class="body">
+            <span class="nm">AI 비서회의</span>
+            <span class="ds">AI 비서 다섯이 같은 질문에 답하고, 리그전으로 채점</span>
+          </span>
+          <span class="meta"><span class="tag new">NEW</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480D250410770?LINK=NVE" target="_blank" rel="noopener" class="link-card" title="초비담 · 교보eBook · ISBN 979-11-4212-508-9"
-           data-name="초미비니의 사자성어 노트 살아있는 사자성어 400선 초비담 전자책 교보문고"
-           data-desc="사자성어 400선 — 유래와 초미·비니 대화로 익히는 교보eBook 4,000원">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">초미비니의 사자성어 노트</p>
-            <p class="card-desc">사자성어 400선 · 교보eBook 4,000원</p>
-          </div>
-          <div class="card-meta"><span class="tag">eBook</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://www.youtube.com/@asinayotv" target="_blank" rel="noopener" class="card"
+           data-name="아시나요tv asinayotv 유튜브 채널 상식 쇼츠">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>
+          <span class="body">
+            <span class="nm">아시나요TV</span>
+            <span class="ds">신기한 상식 쇼츠 · @asinayotv</span>
+          </span>
+          <span class="meta"><span class="tag ">YT</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480D250828610?LINK=NVE" target="_blank" rel="noopener" class="link-card" title="초비담 · 교보eBook · ISBN 979-11-4214-877-4"
-           data-name="초미비니의 중학 영단어 쪼개기 초비담 전자책 교보문고 영어 단어 어원"
-           data-desc="어원·발음연상·스토리텔링으로 외우는 중학 영단어 970 — 교보eBook 4,500원">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">초미비니의 중학 영단어 쪼개기</p>
-            <p class="card-desc">중학 영단어 970 · 4,500원</p>
-          </div>
-          <div class="card-meta"><span class="tag">eBook</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://www.youtube.com/@JoahaeEnglish" target="_blank" rel="noopener" class="card"
+           data-name="좋아해영어 joahaeenglish 유튜브 채널 영어 외신 쇼츠 상황극">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></span>
+          <span class="body">
+            <span class="nm">좋아해영어</span>
+            <span class="ds">외신 헤드라인과 영어 대사로 익히는 살아 있는 영어</span>
+          </span>
+          <span class="meta"><span class="tag ">YT</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000011904697" target="_blank" rel="noopener" class="link-card" title="초비담 · 교보eBook · ISBN 979-11-4215-297-9"
-           data-name="초미비니의 고등 영단어 쪼개기 초비담 전자책 교보문고 영어 수능 단어 어원"
-           data-desc="고등·수능 필수 영단어 1,000 — 교보eBook 4,500원">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">초미비니의 고등 영단어 쪼개기</p>
-            <p class="card-desc">고등 영단어 1,000 · 4,500원</p>
-          </div>
-          <div class="card-meta"><span class="tag">eBook</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <div class="link-card static" title="초비담 · 작가와 유통 완료 · ISBN 979-11-438-3980-0"
-             data-name="영문에게 물어봐 초비담 전자책 작가와 유통 완료 영문법 영어 문법"
-             data-desc="작가와 유통 완료 — 서점 링크 준비 중">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">영문에게 물어봐</p>
-            <p class="card-desc">작가와 유통 완료 · 서점 링크 준비 중</p>
-          </div>
-          <div class="card-meta"><span class="tag warn">유통 완료</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 앱 -->
-    <section id="app" class="section s-app" aria-labelledby="t-app">
-      <div class="section-header">
-        <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span>
-        <div class="section-heading">
-          <span class="section-num">05</span>
-          <span class="section-title" id="t-app">앱</span>
-        </div>
-        <span class="section-count">Google Play · 초미비니네</span>
-      </div>
-      <div class="card-grid">
-        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.sajaquizwebview" target="_blank" rel="noopener" class="link-card"
-           data-name="초미비니의 사자성어 쪼개기 앱 구글플레이 안드로이드 한자 성어"
-           data-desc="사자성어 400개 · 20일 커리큘럼 학습 앱">
-          <div class="card-icon glyph" aria-hidden="true">成</div>
-          <div class="card-text">
-            <p class="card-name">사자성어 쪼개기</p>
-            <p class="card-desc">400개 · 20일 커리큘럼 · 퀴즈·오답노트</p>
-          </div>
-          <div class="card-meta"><span class="tag">Play</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.chomibini.wordsquizm" target="_blank" rel="noopener" class="link-card"
-           data-name="초미비니의 중학 영단어 쪼개기 앱 구글플레이 중등 영어"
-           data-desc="중학 필수 영단어 퀴즈 · 오답노트 · 오프라인 학습">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-type"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">중학 영단어 쪼개기</p>
-            <p class="card-desc">중학 필수 영단어 · 범위 선택 · 오답노트</p>
-          </div>
-          <div class="card-meta"><span class="tag">Play</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.wordsquizh" target="_blank" rel="noopener" class="link-card"
-           data-name="초미비니의 고등 영단어 쪼개기 앱 구글플레이 고등 수능 영어"
-           data-desc="고등·수능 필수 영단어 1,000 · 퀴즈 · 레벨업">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-lang"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">고등 영단어 쪼개기</p>
-            <p class="card-desc">고등·수능 필수 영단어 1,000 · 퀴즈·레벨업</p>
-          </div>
-          <div class="card-meta"><span class="tag">Play</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.korhistory" target="_blank" rel="noopener" class="link-card"
-           data-name="초미비니의 한국사 쪼개기 앱 구글플레이 한국사 퀴즈 한능검"
-           data-desc="한국사 퀴즈 · 레벨업·콤보 · 오답노트 · 다크모드">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-landmark"/></svg></div>
-          <div class="card-text">
-            <p class="card-name">한국사 쪼개기</p>
-            <p class="card-desc">한국사 퀴즈 · 레벨업·콤보 · 오답노트</p>
-          </div>
-          <div class="card-meta"><span class="tag">Play</span><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://www.youtube.com/channel/UCSoH_jSqgHNzClPuSGT3vjg" target="_blank" rel="noopener" class="card"
+           data-name="운명뿌리 destinyroot 유튜브 채널 명리학 역사 인물 사주 대운">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-film"/></svg></span>
+          <span class="body">
+            <span class="nm">운명뿌리</span>
+            <span class="ds">명리학으로 읽는 역사·인물 사주</span>
+          </span>
+          <span class="meta"><span class="tag ">YT</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </section>
-
-    <!-- 06 도구 & 작업공간 -->
-    <section id="tools" class="section s-tools" aria-labelledby="t-tools">
-      <div class="section-header">
-        <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>
-        <div class="section-heading">
-          <span class="section-num">06</span>
-          <span class="section-title" id="t-tools">도구 &amp; 작업공간</span>
+    <section id="ebook" class="section" style="--c:var(--c-ebook);--cs:var(--cs-ebook)" aria-labelledby="t-ebook">
+      <header class="sec-head">
+        <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>
+        <div class="sec-title">
+          <span class="sec-num">05</span>
+          <h2 id="t-ebook">전자책</h2>
         </div>
-        <span class="section-count">8 Tools</span>
+        <span class="sec-count">필명 초비담</span>
+      </header>
+      <p class="sec-lead">외우지 않고 이해하는 초미비니 학습 노트.</p>
+      <div class="grid">
+        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480N250325010?LINK=NVE" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
+           data-name="초미비니의 비밀과외 노트 문학 개념편 초비담 전자책 교보문고 국어 문학">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 비밀과외 노트 : 문학 개념편</span>
+            <span class="ds">문학 개념을 초미·비니 대화로 · 교보eBook</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480D250410770?LINK=NVE" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
+           data-name="초미비니의 사자성어 노트 살아있는 사자성어 400선 초비담 전자책 교보문고">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 사자성어 노트</span>
+            <span class="ds">살아있는 사자성어 400선 · 교보eBook</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480D250828610?LINK=NVE" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
+           data-name="초미비니의 중학 영단어 쪼개기 초비담 전자책 교보문고 영어 단어 어원">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 중학 영단어 쪼개기</span>
+            <span class="ds">어원·연상으로 외우는 중학 영단어 970 · 교보eBook</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000011904697" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
+           data-name="초미비니의 고등 영단어 쪼개기 초비담 전자책 교보문고 영어 수능 단어 어원">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 고등 영단어 쪼개기</span>
+            <span class="ds">고등·수능 필수 영단어 1,000 · 교보eBook</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <div class="card static"
+           data-name="영문에게 물어봐 초비담 전자책 작가와 영문법 영어 문법 어법 수능">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>
+          <span class="body">
+            <span class="nm">영문에게 물어봐</span>
+            <span class="ds">수능 영어 어법 · 작가와 유통 완료, 서점 링크 준비 중</span>
+          </span>
+          <span class="meta"><span class="tag warn">곧 공개</span></span>
+        </div>
       </div>
-      <div class="card-grid">
-        <a href="https://www.google.com" target="_blank" rel="noopener" class="link-card"
-           data-name="구글 google 검색 search" data-desc="검색엔진">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></div>
-          <div class="card-text"><p class="card-name">Google</p><p class="card-desc">google.com — 검색</p></div>
-          <div class="card-meta"><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+    </section>
+    <section id="app" class="section" style="--c:var(--c-app);--cs:var(--cs-app)" aria-labelledby="t-app">
+      <header class="sec-head">
+        <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span>
+        <div class="sec-title">
+          <span class="sec-num">06</span>
+          <h2 id="t-app">앱</h2>
+        </div>
+        <span class="sec-count">Google Play</span>
+      </header>
+      <p class="sec-lead">자투리 시간에 쪼개 푸는 학습 퀴즈 앱.</p>
+      <div class="grid">
+        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.sajaquizwebview" target="_blank" rel="noopener" class="card"
+           data-name="초미비니의 사자성어 쪼개기 앱 구글플레이 안드로이드 한자 성어">
+          <span class="ic glyph" aria-hidden="true">成</span>
+          <span class="body">
+            <span class="nm">사자성어 쪼개기</span>
+            <span class="ds">400개 · 20일 커리큘럼 · 퀴즈·오답노트</span>
+          </span>
+          <span class="meta"><span class="tag ">Play</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="link-card"
-           data-name="제미나이 gemini AI 구글 인공지능" data-desc="Google AI">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></div>
-          <div class="card-text"><p class="card-name">Gemini</p><p class="card-desc">gemini.google.com — Google AI</p></div>
-          <div class="card-meta"><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://play.google.com/store/apps/details?id=com.chomibini.wordsquizm" target="_blank" rel="noopener" class="card"
+           data-name="초미비니의 중학 영단어 쪼개기 앱 구글플레이 중등 영어">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-type"/></svg></span>
+          <span class="body">
+            <span class="nm">중학 영단어 쪼개기</span>
+            <span class="ds">중학 필수 영단어 · 범위 선택 · 오답노트</span>
+          </span>
+          <span class="meta"><span class="tag ">Play</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://github.com/chomibinine" target="_blank" rel="noopener" class="link-card"
-           data-name="깃허브 github 코드 개발 저장소 repository" data-desc="코드 저장소">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-code"/></svg></div>
-          <div class="card-text"><p class="card-name">GitHub</p><p class="card-desc">github.com — 코드 저장소</p></div>
-          <div class="card-meta"><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.wordsquizh" target="_blank" rel="noopener" class="card"
+           data-name="초미비니의 고등 영단어 쪼개기 앱 구글플레이 고등 수능 영어">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-lang"/></svg></span>
+          <span class="body">
+            <span class="nm">고등 영단어 쪼개기</span>
+            <span class="ds">고등·수능 필수 영단어 1,000 · 퀴즈·레벨업</span>
+          </span>
+          <span class="meta"><span class="tag ">Play</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://vercel.com/chomibinines-projects" target="_blank" rel="noopener" class="link-card"
-           data-name="vercel 배포 호스팅 프로젝트 deploy" data-desc="배포 플랫폼">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-triangle"/></svg></div>
-          <div class="card-text"><p class="card-name">Vercel</p><p class="card-desc">vercel.com — 배포·호스팅</p></div>
-          <div class="card-meta"><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.korhistory" target="_blank" rel="noopener" class="card"
+           data-name="초미비니의 한국사 쪼개기 앱 구글플레이 한국사 퀴즈 한능검">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-landmark"/></svg></span>
+          <span class="body">
+            <span class="nm">한국사 쪼개기</span>
+            <span class="ds">한국사 퀴즈 · 레벨업·콤보 · 오답노트</span>
+          </span>
+          <span class="meta"><span class="tag ">Play</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://www.data.go.kr/" target="_blank" rel="noopener" class="link-card"
-           data-name="공공데이터포털 API 데이터 공공" data-desc="공공 API">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-db"/></svg></div>
-          <div class="card-text"><p class="card-name">공공데이터포털</p><p class="card-desc">data.go.kr — 공공 API</p></div>
-          <div class="card-meta"><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+      </div>
+    </section>
+    <section id="tools" class="section" style="--c:var(--c-tools);--cs:var(--cs-tools)" aria-labelledby="t-tools">
+      <header class="sec-head">
+        <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>
+        <div class="sec-title">
+          <span class="sec-num">07</span>
+          <h2 id="t-tools">도구 &amp; 작업공간</h2>
+        </div>
+        <span class="sec-count">8 Tools</span>
+      </header>
+      <p class="sec-lead">매일 쓰는 작업 도구 모음.</p>
+      <div class="tools">
+        <a href="https://www.google.com" target="_blank" rel="noopener" class="tool" data-name="구글 google 검색 search">
+          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span><b>Google</b><small>검색</small></span>
         </a>
-        <a href="https://www.vworld.kr/" target="_blank" rel="noopener" class="link-card"
-           data-name="vworld 지도 공간정보 GIS 지리" data-desc="공간정보 플랫폼">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-map"/></svg></div>
-          <div class="card-text"><p class="card-name">VWorld</p><p class="card-desc">vworld.kr — 국가공간정보</p></div>
-          <div class="card-meta"><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="tool" data-name="제미나이 gemini ai 구글 인공지능">
+          <svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>Gemini</b><small>Google AI</small></span>
         </a>
-        <a href="https://partners.coupang.com/" target="_blank" rel="noopener" class="link-card"
-           data-name="쿠팡 파트너스 제휴 마케팅 수익" data-desc="제휴 마케팅">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-cart"/></svg></div>
-          <div class="card-text"><p class="card-name">쿠팡 파트너스</p><p class="card-desc">partners.coupang.com — 제휴 마케팅</p></div>
-          <div class="card-meta"><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://github.com/chomibinine" target="_blank" rel="noopener" class="tool" data-name="깃허브 github 코드 개발 저장소 repository">
+          <svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span><b>GitHub</b><small>코드 저장소</small></span>
         </a>
-        <a href="https://adsense.google.com/" target="_blank" rel="noopener" class="link-card"
-           data-name="구글 애드센스 adsense 광고 수익" data-desc="광고 수익 관리">
-          <div class="card-icon" aria-hidden="true"><svg class="i"><use href="#i-coins"/></svg></div>
-          <div class="card-text"><p class="card-name">Google AdSense</p><p class="card-desc">adsense.google.com — 광고 수익</p></div>
-          <div class="card-meta"><span class="card-arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        <a href="https://vercel.com/chomibinines-projects" target="_blank" rel="noopener" class="tool" data-name="버셀 vercel 배포 호스팅 deploy">
+          <svg class="i" aria-hidden="true"><use href="#i-triangle"/></svg><span><b>Vercel</b><small>배포·호스팅</small></span>
+        </a>
+        <a href="https://www.data.go.kr/" target="_blank" rel="noopener" class="tool" data-name="공공데이터포털 data.go.kr api 오픈 api">
+          <svg class="i" aria-hidden="true"><use href="#i-db"/></svg><span><b>공공데이터포털</b><small>공공 API</small></span>
+        </a>
+        <a href="https://www.vworld.kr/" target="_blank" rel="noopener" class="tool" data-name="브이월드 vworld 지도 공간정보">
+          <svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span><b>VWorld</b><small>국가공간정보</small></span>
+        </a>
+        <a href="https://partners.coupang.com/" target="_blank" rel="noopener" class="tool" data-name="쿠팡 파트너스 coupang partners 제휴">
+          <svg class="i" aria-hidden="true"><use href="#i-cart"/></svg><span><b>쿠팡 파트너스</b><small>제휴 마케팅</small></span>
+        </a>
+        <a href="https://adsense.google.com/" target="_blank" rel="noopener" class="tool" data-name="구글 애드센스 adsense 광고 수익">
+          <svg class="i" aria-hidden="true"><use href="#i-coins"/></svg><span><b>AdSense</b><small>광고 수익</small></span>
         </a>
       </div>
     </section>
 
     <div class="duo">
-      <!-- 07 Contact -->
-      <section id="contact" class="section s-contact" aria-labelledby="t-contact">
-        <div class="section-header">
-          <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span>
-          <div class="section-heading">
-            <span class="section-num">07</span>
-            <span class="section-title" id="t-contact">Contact</span>
-          </div>
-          <span class="section-count">연락</span>
-        </div>
-        <div class="panel contact-card">
-          <p class="contact-label">Mail</p>
-          <p class="contact-addr">chomibinine@gmail.com</p>
-          <p class="contact-note">전자책·앱·제휴 문의는 메일로 주세요. 확인하는 대로 답장드립니다.</p>
-          <div class="btn-row">
-            <a href="mailto:chomibinine@gmail.com" class="action-btn primary"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>메일 보내기</a>
-            <button class="action-btn" id="copyEmailBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>주소 복사</span></button>
-          </div>
+      <section id="contact" class="panel" style="--c:var(--c-contact)" aria-labelledby="t-contact">
+        <h3 id="t-contact">CONTACT</h3>
+        <p class="contact-addr">chomibinine@gmail.com</p>
+        <p class="contact-note">전자책·앱·제휴 문의는 메일로 주세요. 확인하는 대로 답장드릴게요.</p>
+        <div class="btn-row">
+          <a href="mailto:chomibinine@gmail.com" class="btn primary"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>메일 보내기</a>
+          <button class="btn" id="copyEmailBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>주소 복사</span></button>
         </div>
       </section>
-
-      <aside class="section s-about" aria-label="소개">
-        <div class="section-header">
-          <span class="section-badge" aria-hidden="true"><svg class="i"><use href="#i-user"/></svg></span>
-          <div class="section-heading">
-            <span class="section-num">—</span>
-            <span class="section-title">About</span>
-          </div>
-          <span class="section-count">초비담 · 초미비니</span>
-        </div>
-        <div class="panel about-panel">
-          <h3>WRITE · BUILD · PUBLISH</h3>
-          <p>
-            필명 <b>초비담</b>, 브랜드 <b>초미비니</b>. 국어·영어·한자·수학을 '외우지 않고 뿌리부터' 이해하도록
-            다시 쓴 학습 노트를 전자책과 앱으로 만들고, 그 원고를 사이트·블로그·쇼츠로 다시 펼칩니다.
-            다섯 블로그에는 매일 아침 8시 30분 새 글이 올라갑니다.
-          </p>
-          <div class="about-tags">
-            <span>전자책</span><span>학습 앱</span><span>지식 포털</span><span>명리·운세</span><span>데일리 블로그</span>
-          </div>
+      <aside class="panel about" aria-label="소개">
+        <h3>ABOUT</h3>
+        <p class="about-big">쓰고 · 만들고 · 매일 올립니다</p>
+        <p>
+          필명 <b>초비담</b>, 브랜드 <b>초미비니</b>. 국어·영어·한자·수학을 '외우지 않고 뿌리부터' 이해하도록
+          다시 쓴 학습 노트를 전자책과 앱으로 만들고, 그 원고를 사이트·블로그·영상으로 다시 펼칩니다.
+          요즘은 웹소설 두 편도 매일 이어 쓰고 있어요.
+        </p>
+        <div class="about-tags">
+          <span>웹소설</span><span>전자책</span><span>학습 앱</span><span>지식 포털</span><span>명리·운세</span><span>데일리 블로그</span>
         </div>
       </aside>
     </div>
 
-    <div class="no-results" id="noResults">검색 결과가 없습니다 — 다른 낱말로 찾아보세요.</div>
-
+    <div class="no-results" id="noResults">검색 결과가 없어요 — 다른 낱말로 찾아보세요.</div>
   </main>
 
   <footer>
-    <span class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>CHOMIBININE</span>
-    <div class="footer-meta">
-      <span>Digital Hub — All Links in One Place</span>
-      <span>Updated 2026.12.18</span>
-    </div>
+    <span class="f-brand"><span class="brand-mark" aria-hidden="true"></span>CHOMIBININE</span>
+    <span class="f-links">
+      <a href="https://chomibinine.vercel.app/" target="_blank" rel="noopener">메인 홈페이지</a>
+      <a href="https://github.com/chomibinine" target="_blank" rel="noopener">GitHub</a>
+      <span>Updated 2026.12.23</span>
+    </span>
   </footer>
 </div>
+
+<a class="to-top" id="toTop" href="#top" aria-label="맨 위로"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 
 <script>
 (function () {
@@ -1059,15 +831,11 @@
       fallbackCopy(email, done);
     }
   });
-
   function fallbackCopy(text, cb) {
     var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
     try { document.execCommand('copy'); cb(); } catch (e) {}
     document.body.removeChild(ta);
   }
@@ -1079,66 +847,52 @@
   var noResults = document.getElementById('noResults');
   var cards = Array.prototype.slice.call(document.querySelectorAll('[data-name]'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('main .section'));
+  var duo = document.querySelector('.duo');
 
   cards.forEach(function (card) {
-    card._haystack = [
-      card.getAttribute('data-name') || '',
-      card.getAttribute('data-desc') || '',
-      card.textContent || ''
-    ].join(' ').toLowerCase().replace(/\s+/g, ' ');
+    card._haystack = [card.getAttribute('data-name') || '', card.textContent || '']
+      .join(' ').toLowerCase().replace(/\s+/g, ' ');
   });
 
   function doSearch() {
     var q = input.value.trim().toLowerCase();
     clearBtn.classList.toggle('visible', q.length > 0);
-
     if (!q) {
       cards.forEach(function (c) { c.classList.remove('no-match'); });
       sections.forEach(function (s) { s.classList.remove('hidden'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.sub-label'), function (l) { l.hidden = false; });
+      duo.hidden = false;
       noResults.classList.remove('visible');
       countEl.textContent = '';
       return;
     }
-
     var matched = 0;
     cards.forEach(function (card) {
       var hit = card._haystack.indexOf(q) !== -1;
       card.classList.toggle('no-match', !hit);
       if (hit) matched++;
     });
-
     sections.forEach(function (section) {
       var inner = section.querySelectorAll('[data-name]');
-      if (!inner.length) { section.classList.remove('hidden'); return; }
       var any = Array.prototype.some.call(inner, function (c) { return !c.classList.contains('no-match'); });
       section.classList.toggle('hidden', !any);
     });
-
+    Array.prototype.forEach.call(document.querySelectorAll('.sub-label'), function (l) {
+      var g = l.nextElementSibling;
+      l.hidden = !(g && g.querySelector('[data-name]:not(.no-match)'));
+    });
+    duo.hidden = true;
     noResults.classList.toggle('visible', matched === 0);
     countEl.textContent = matched > 0 ? matched + '개' : '';
   }
-
   input.addEventListener('input', doSearch);
-  clearBtn.addEventListener('click', function () {
-    input.value = '';
-    doSearch();
-    input.focus();
-  });
-
+  clearBtn.addEventListener('click', function () { input.value = ''; doSearch(); input.focus(); });
   document.addEventListener('keydown', function (e) {
     var tag = (e.target && e.target.tagName) || '';
     var typing = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
-    if (e.key === '/' && !typing) {
-      e.preventDefault();
-      input.focus();
-      input.select();
-    } else if (e.key === 'Escape' && document.activeElement === input) {
-      input.value = '';
-      doSearch();
-      input.blur();
-    }
+    if (e.key === '/' && !typing) { e.preventDefault(); input.focus(); input.select(); }
+    else if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; doSearch(); input.blur(); }
   });
-
 
   // ===== BLOG: LATEST POST (Blogger JSONP feed) =====
   var feedCards = Array.prototype.slice.call(document.querySelectorAll('[data-feed]'));
@@ -1154,7 +908,7 @@
         var title = (e.title && e.title.$t) || '';
         var d = e.published && e.published.$t ? new Date(e.published.$t) : null;
         if (!title) return;
-        var line = card.querySelector('.card-latest');
+        var line = card.querySelector('.latest');
         var when = d && !isNaN(d) ? ' · ' + (d.getMonth() + 1) + '.' + d.getDate() : '';
         line.querySelector('.lt').textContent = title + when;
         line.hidden = false;
@@ -1169,7 +923,11 @@
     document.body.appendChild(sc);
   });
 
-  // ===== ACTIVE SECTION IN NAV =====
+  // ===== ACTIVE SECTION IN NAV + BACK TO TOP =====
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 700);
+  }, { passive: true });
   if ('IntersectionObserver' in window) {
     var links = {};
     Array.prototype.forEach.call(document.querySelectorAll('nav.chips a'), function (a) {
@@ -1180,7 +938,14 @@
         if (!en.isIntersecting) return;
         var id = en.target.id;
         if (!links[id]) return;
-        Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+        Object.keys(links).forEach(function (k) {
+          var on = k === id;
+          links[k].classList.toggle('active', on);
+          if (on && links[k].scrollIntoView && links[k].parentNode.scrollWidth > links[k].parentNode.clientWidth) {
+            var p = links[k].parentNode;
+            p.scrollTo({ left: links[k].offsetLeft - 16, behavior: 'smooth' });
+          }
+        });
       });
     }, { rootMargin: '-35% 0px -60% 0px' });
     Object.keys(links).forEach(function (id) {
