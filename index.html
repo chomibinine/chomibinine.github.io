@@ -350,6 +350,7 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
     <symbol id="i-bot" viewBox="0 0 24 24"><rect width="16" height="12" x="4" y="8" rx="3"/><path d="M12 8V4M8 4h8"/><path d="M9 13v2M15 13v2"/><path d="M2 14h2M20 14h2"/></symbol>
     <symbol id="i-smart" viewBox="0 0 24 24"><rect width="12" height="20" x="6" y="2" rx="2.5"/><path d="M10 6h4"/><circle cx="12" cy="17" r="1"/></symbol>
@@ -801,15 +802,40 @@
           <span class="sec-num">07</span>
           <h2 id="t-tools">도구 &amp; 작업공간</h2>
         </div>
-        <span class="sec-count">8 Tools</span>
+        <span class="sec-count">14 Links</span>
       </header>
-      <p class="sec-lead">매일 쓰는 작업 도구 모음.</p>
+      <p class="sec-lead">AI 비서, 자주 가는 곳, 매일 쓰는 작업 도구 모음.</p>
+      <p class="sub-label">AI 비서</p>
+      <div class="tools">
+        <a href="https://claude.ai/messages" target="_blank" rel="noopener" class="tool" data-name="클로드듀엣 클로드 듀엣 claude duet ai 비서">
+          <svg class="i" aria-hidden="true"><use href="#i-bot"/></svg><span><b>클로드듀엣</b><small>Claude Duet</small></span>
+        </a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="tool" data-name="제미나이 gemini ai 구글 인공지능 비서">
+          <svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>제미나이</b><small>Gemini</small></span>
+        </a>
+        <a href="https://chatgpt.com" target="_blank" rel="noopener" class="tool" data-name="챗지피티 챗gpt chatgpt openai ai 비서">
+          <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>ChatGPT</b><small>OpenAI</small></span>
+        </a>
+      </div>
+      <p class="sub-label">자주 가는 곳</p>
+      <div class="tools">
+        <a href="https://drive.google.com" target="_blank" rel="noopener" class="tool" data-name="구글 드라이브 google drive 공유허브 파일">
+          <svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span><b>Google Drive</b><small>파일·공유허브</small></span>
+        </a>
+        <a href="https://studio.youtube.com" target="_blank" rel="noopener" class="tool" data-name="유튜브 스튜디오 youtube studio 영상 관리">
+          <svg class="i" aria-hidden="true"><use href="#i-film"/></svg><span><b>YouTube Studio</b><small>영상 관리</small></span>
+        </a>
+        <a href="https://www.blogger.com" target="_blank" rel="noopener" class="tool" data-name="블로거 blogger 블로그 관리 구글 블로그">
+          <svg class="i" aria-hidden="true"><use href="#i-pen"/></svg><span><b>Blogger</b><small>블로그 관리</small></span>
+        </a>
+        <a href="https://section.blog.naver.com" target="_blank" rel="noopener" class="tool" data-name="네이버 블로그 naver blog">
+          <svg class="i" aria-hidden="true"><use href="#i-notebook"/></svg><span><b>네이버 블로그</b><small>블로그 홈</small></span>
+        </a>
+      </div>
+      <p class="sub-label">작업 도구</p>
       <div class="tools">
         <a href="https://www.google.com" target="_blank" rel="noopener" class="tool" data-name="구글 google 검색 search">
           <svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span><b>Google</b><small>검색</small></span>
-        </a>
-        <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="tool" data-name="제미나이 gemini ai 구글 인공지능">
-          <svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>Gemini</b><small>Google AI</small></span>
         </a>
         <a href="https://github.com/chomibinine" target="_blank" rel="noopener" class="tool" data-name="깃허브 github 코드 개발 저장소 repository">
           <svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span><b>GitHub</b><small>코드 저장소</small></span>
@@ -884,7 +910,7 @@
       <li><a href="#youtube" style="--c:var(--c-yt);--cs:var(--cs-yt)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>유튜브<small>4</small></a></li>
       <li><a href="#ebook" style="--c:var(--c-ebook);--cs:var(--cs-ebook)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>전자책<small>5</small></a></li>
       <li><a href="#app" style="--c:var(--c-app);--cs:var(--cs-app)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span>앱<small>4</small></a></li>
-      <li><a href="#tools" style="--c:var(--c-tools);--cs:var(--cs-tools)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>도구 &amp; 작업공간<small>8</small></a></li>
+      <li><a href="#tools" style="--c:var(--c-tools);--cs:var(--cs-tools)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>도구 &amp; 작업공간<small>14</small></a></li>
       <li><a href="#contact" style="--c:var(--c-contact);--cs:var(--cs-contact)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span>연락하기</a></li>
   </ul>
   <div class="menu-foot">
