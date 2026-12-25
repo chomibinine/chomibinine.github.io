@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>chomibinine — 디지털 허브</title>
-<meta name="description" content="초미비니(chomibinine)의 모든 링크 — 웹소설 2편, 사이트 4곳, 블로그 6곳, 유튜브 4채널, 전자책, Google Play 앱을 한 페이지에.">
+<meta name="description" content="초미비니(chomibinine)의 모든 링크 — 웹소설 3편, 사이트 4곳, 블로그 10곳, 유튜브 4채널, 전자책, Google Play 앱을 한 페이지에.">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -226,11 +226,13 @@
   /* ================= NOVELS ================= */
   .novels { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 760px) { .novels { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+  @media (min-width: 1100px) { .novels { grid-template-columns: repeat(3, 1fr); } }
   .novel { display: flex; gap: 14px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
   .novel:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); border-color: var(--line-2); }
   .cover { position: relative; flex: 0 0 auto; width: 92px; aspect-ratio: 3 / 4.2; border-radius: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 10px; color: #fff; overflow: hidden; box-shadow: 0 10px 20px -10px rgba(0,0,0,.45); }
   .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), transparent 40%); pointer-events: none; }
   .n1 .cover { background: radial-gradient(circle at 75% 20%, #f8c26a 0 14%, transparent 15%), linear-gradient(160deg, #7a1f1f 0%, #3b0d0d 100%); }
+  .n3 .cover { background: radial-gradient(circle at 70% 22%, rgba(255,255,255,.25) 0 16%, transparent 40%), linear-gradient(160deg, #1f4f9a 0%, #0c1f45 100%); }
   .n2 .cover { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.22) 0 20%, transparent 45%), linear-gradient(160deg, #2f6b5a 0%, #0f2a24 100%); }
   .cv-k { font-size: 1.2rem; font-weight: 900; letter-spacing: -.04em; line-height: 1.05; }
   .cv-s { font-size: .66rem; font-weight: 700; opacity: .85; }
@@ -348,6 +350,7 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
     <symbol id="i-bot" viewBox="0 0 24 24"><rect width="16" height="12" x="4" y="8" rx="3"/><path d="M12 8V4M8 4h8"/><path d="M9 13v2M15 13v2"/><path d="M2 14h2M20 14h2"/></symbol>
     <symbol id="i-smart" viewBox="0 0 24 24"><rect width="12" height="20" x="6" y="2" rx="2.5"/><path d="M10 6h4"/><circle cx="12" cy="17" r="1"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
@@ -390,9 +393,9 @@
         <b>웹소설부터 블로그·유튜브·전자책·앱까지</b> 한 페이지에 모았어요.
       </p>
       <div class="stats" aria-label="한눈에 보기">
-        <a class="stat" href="#novel" style="--c:var(--c-novel)"><b>2</b><span>웹소설</span></a>
+        <a class="stat" href="#novel" style="--c:var(--c-novel)"><b>3</b><span>웹소설</span></a>
         <a class="stat" href="#sites" style="--c:var(--c-sites)"><b>4</b><span>사이트</span></a>
-        <a class="stat" href="#blog" style="--c:var(--c-blog)"><b>6</b><span>블로그</span></a>
+        <a class="stat" href="#blog" style="--c:var(--c-blog)"><b>10</b><span>블로그</span></a>
         <a class="stat" href="#youtube" style="--c:var(--c-yt)"><b>4</b><span>유튜브</span></a>
         <a class="stat" href="#ebook" style="--c:var(--c-ebook)"><b>5</b><span>전자책</span></a>
         <a class="stat" href="#app" style="--c:var(--c-app)"><b>4</b><span>앱</span></a>
@@ -438,9 +441,9 @@
           <span class="sec-num">01</span>
           <h2 id="t-novel">웹소설</h2>
         </div>
-        <span class="sec-count">2 작품 · 연재 중</span>
+        <span class="sec-count">3 작품 · 연재 중</span>
       </header>
-      <p class="sec-lead">지금 연재 중인 이야기. 둘 다 무료로 1화부터 읽을 수 있어요.</p>
+      <p class="sec-lead">지금 연재 중인 이야기. 세 편 모두 무료로 1화부터 읽을 수 있어요.</p>
       <div class="novels">
         <a href="https://www.joara.com/book/1903856" target="_blank" rel="noopener" class="novel n1"
            data-name="사국지 ai 참모들과 삼국지에 나라를 세웠다 웹소설 조아라 joara 삼국지 대체역사 판타지 건국 코미디">
@@ -459,6 +462,16 @@
             <span class="nplat">문피아 · 무료 연재 · 현대판타지 · 매일</span>
             <span class="nm">멸망 D-180, 폐건물 샀더니 대한민국이 세 들어옴</span>
             <span class="ds">나한테만 보이는 '멸망 후 감정가'. 열두 번 유찰된 폐광 하나로, 180일 뒤 대한민국을 세입자로 받는다.</span>
+            <span class="ncta">작품 보러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+        <a href="https://novel.naver.com/challenge/list?novelId=1258523" target="_blank" rel="noopener" class="novel n3"
+           data-name="오답이 보이는 강사가 수능 전과목 1타가 되었다 오답강사 웹소설 네이버 웹소설 챌린지리그 naver 수능 1타 강사 공부 현대판타지">
+          <span class="cover" aria-hidden="true"><span class="cv-k">1타</span><span class="cv-s">오답강사</span></span>
+          <span class="nbody">
+            <span class="nplat">네이버 웹소설 · 챌린지리그 · 격일 연재</span>
+            <span class="nm">오답이 보이는 강사가 수능 전과목 1타가 되었다</span>
+            <span class="ds">학생이 왜 틀렸는지가 보이는 조교 강태오. 실제 수능 문제를 풀며 전과목 1타에 도전한다. 읽고 나면 공부도 된다.</span>
             <span class="ncta">작품 보러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </span>
         </a>
@@ -520,9 +533,9 @@
           <span class="sec-num">03</span>
           <h2 id="t-blog">블로그</h2>
         </div>
-        <span class="sec-count">6 Blogs</span>
+        <span class="sec-count">10 Blogs</span>
       </header>
-      <p class="sec-lead">매일 새 글이 올라오는 구글 블로그 다섯 곳, 그리고 티스토리 「AI 비서 5파전」 참가 블로그.</p>
+      <p class="sec-lead">매일 새 글이 올라오는 구글 블로그 다섯 곳, 그리고 AI 비서 다섯이 한 곳씩 맡아 겨루는 티스토리 「AI 비서 5파전」.</p>
       <p class="sub-label">Google 블로그 · 매일 새 글</p>
       <div class="grid">
         <a href="https://oesinteolgi.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="oesinteolgi"
@@ -576,14 +589,50 @@
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
-      <p class="sub-label" id="tistory">티스토리 · AI 비서 5파전 참가 중</p>
+      <p class="sub-label" id="tistory">티스토리 · AI 비서 5파전: 블로그 왕좌는 누구?</p>
       <div class="grid">
         <a href="https://robot-worklog.tistory.com/" target="_blank" rel="noopener" class="card"
-           data-name="로봇 출근 일지 robot-worklog 티스토리 tistory 휴머노이드 피지컬 ai 로봇 아틀라스 공장 자동화 5파전 ai 비서">
+           data-name="로봇 출근 일지 robot-worklog 티스토리 tistory 휴머노이드 피지컬 ai 로봇 공장 5파전 ai 비서 클로드듀엣">
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-bot"/></svg></span>
           <span class="body">
             <span class="nm">로봇 출근 일지</span>
-            <span class="ds">휴머노이드·피지컬 AI가 공장으로 출근하는 현장, 쉽게 숫자로</span>
+            <span class="ds">휴머노이드·피지컬 AI가 공장으로 출근하는 현장, 쉽게 숫자로 · 클로드듀엣</span>
+          </span>
+          <span class="meta"><span class="tag ts">Tistory</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://digital-guide-kr.tistory.com/" target="_blank" rel="noopener" class="card"
+           data-name="디지털생활백서 digital-guide-kr 티스토리 tistory 스마트폰 카카오톡 앱 pc 보안 저장공간 5파전 ai 비서 뮤즈">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-smart"/></svg></span>
+          <span class="body">
+            <span class="nm">디지털생활백서</span>
+            <span class="ds">스마트폰·앱·PC를 더 쉽고 안전하게, 순서대로 따라 하는 가이드 · 뮤즈</span>
+          </span>
+          <span class="meta"><span class="tag ts">Tistory</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://body-guide-kr.tistory.com/" target="_blank" rel="noopener" class="card"
+           data-name="내 몸 사용설명서 body-guide-kr 티스토리 tistory 건강 수면 영양 운동 호흡 생활의학 5파전 ai 비서 피클">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span>
+          <span class="body">
+            <span class="nm">내 몸 사용설명서</span>
+            <span class="ds">수면·영양·운동·계절 건강, 오늘 3분이면 되는 생활 건강 매뉴얼 · 피클</span>
+          </span>
+          <span class="meta"><span class="tag ts">Tistory</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://factnote-kr.tistory.com/" target="_blank" rel="noopener" class="card"
+           data-name="생활경제 팩트노트 factnote-kr 티스토리 tistory 연말정산 지원금 환급금 세금 청약 생활경제 5파전 ai 비서 제미나이">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-coins"/></svg></span>
+          <span class="body">
+            <span class="nm">생활경제 팩트노트</span>
+            <span class="ds">지원금·연말정산·공공요금, 1차 출처로 확인한 생활 속 돈 정보 · 제미나이</span>
+          </span>
+          <span class="meta"><span class="tag ts">Tistory</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://ai-practice-lab.tistory.com/" target="_blank" rel="noopener" class="card"
+           data-name="ai 실전 연구소 ai-practice-lab 티스토리 tistory 챗gpt 프롬프트 업무 자동화 생성형 ai 5파전 ai 비서">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></span>
+          <span class="body">
+            <span class="nm">AI 실전 연구소</span>
+            <span class="ds">AI를 실제 일에 바로 쓰는 법, 프롬프트·업무 자동화 실전 팁 · 챗GPT</span>
           </span>
           <span class="meta"><span class="tag ts">Tistory</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -799,7 +848,7 @@
         <p>
           필명 <b>초비담</b>, 브랜드 <b>초미비니</b>. 국어·영어·한자·수학을 '외우지 않고 뿌리부터' 이해하도록
           다시 쓴 학습 노트를 전자책과 앱으로 만들고, 그 원고를 사이트·블로그·영상으로 다시 펼칩니다.
-          요즘은 웹소설 두 편도 매일 이어 쓰고 있어요.
+          요즘은 웹소설 세 편도 이어 쓰고 있어요.
         </p>
         <div class="about-tags">
           <span>웹소설</span><span>전자책</span><span>학습 앱</span><span>지식 포털</span><span>명리·운세</span><span>데일리 블로그</span>
@@ -828,9 +877,9 @@
     <button class="icon-btn menu-close" id="menuClose" type="button" aria-label="메뉴 닫기"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <ul class="menu-list">
-      <li><a href="#novel" style="--c:var(--c-novel);--cs:var(--cs-novel)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-feather"/></svg></span>웹소설<small>2</small></a></li>
+      <li><a href="#novel" style="--c:var(--c-novel);--cs:var(--cs-novel)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-feather"/></svg></span>웹소설<small>3</small></a></li>
       <li><a href="#sites" style="--c:var(--c-sites);--cs:var(--cs-sites)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span>내 사이트<small>4</small></a></li>
-      <li><a href="#blog" style="--c:var(--c-blog);--cs:var(--cs-blog)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-pen"/></svg></span>블로그<small>6</small></a></li>
+      <li><a href="#blog" style="--c:var(--c-blog);--cs:var(--cs-blog)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-pen"/></svg></span>블로그<small>10</small></a></li>
       <li><a class="sub" href="#tistory">티스토리 · AI 비서 5파전</a></li>
       <li><a href="#youtube" style="--c:var(--c-yt);--cs:var(--cs-yt)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>유튜브<small>4</small></a></li>
       <li><a href="#ebook" style="--c:var(--c-ebook);--cs:var(--cs-ebook)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>전자책<small>5</small></a></li>
