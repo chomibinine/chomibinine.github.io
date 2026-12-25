@@ -901,7 +901,7 @@
     menu.setAttribute('aria-hidden', 'false');
     menuBtns.forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
     document.body.classList.add('menu-open');
-    setTimeout(function () { var f = focusables(); if (f[1]) f[1].focus(); }, 60);
+    setTimeout(function () { var f = focusables(); if (f[1]) f[1].focus({ preventScroll: true }); }, 60);
   }
   function closeMenu(returnFocus) {
     if (!menu.classList.contains('open')) return;
@@ -909,7 +909,7 @@
     menu.setAttribute('aria-hidden', 'true');
     menuBtns.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
     document.body.classList.remove('menu-open');
-    if (returnFocus && lastOpener) lastOpener.focus();
+    if (returnFocus && lastOpener) lastOpener.focus({ preventScroll: true });
   }
   menuBtns.forEach(function (b) {
     b.addEventListener('click', function () { menu.classList.contains('open') ? closeMenu(true) : openMenu(b); });
@@ -925,8 +925,8 @@
     if (e.key === 'Tab') {
       var f = focusables(); if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
     }
   });
 
