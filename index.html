@@ -302,7 +302,7 @@
   .menu-foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 18px; border-top: 1px solid var(--line); }
   .menu-foot a { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; color: var(--text-2); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); }
   .menu-foot a svg { width: 14px; height: 14px; }
-  body.menu-open { overflow: hidden; }
+  .menu-list { overscroll-behavior: contain; }
 </style>
 </head>
 <body>
@@ -900,7 +900,6 @@
     menu.classList.add('open'); overlay.classList.add('open');
     menu.setAttribute('aria-hidden', 'false');
     menuBtns.forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
-    document.body.classList.add('menu-open');
     setTimeout(function () { var f = focusables(); if (f[1]) f[1].focus({ preventScroll: true }); }, 60);
   }
   function closeMenu(returnFocus) {
@@ -908,7 +907,6 @@
     menu.classList.remove('open'); overlay.classList.remove('open');
     menu.setAttribute('aria-hidden', 'true');
     menuBtns.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-    document.body.classList.remove('menu-open');
     if (returnFocus && lastOpener) lastOpener.focus({ preventScroll: true });
   }
   menuBtns.forEach(function (b) {
