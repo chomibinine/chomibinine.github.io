@@ -279,6 +279,26 @@
   .to-top { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--text); color: var(--bg); box-shadow: var(--shadow-up); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s; }
   .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
   .to-top svg { width: 18px; height: 18px; transform: rotate(-45deg); }
+  /* ================= MENU (삼선) ================= */
+  .menu-btn svg { width: 20px; height: 20px; }
+  .menu-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(12,10,9,.42); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .menu-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(86vw, 340px); background: var(--surface); border-left: 1px solid var(--line); box-shadow: -18px 0 40px -18px rgba(0,0,0,.35); display: flex; flex-direction: column; transform: translateX(104%); visibility: hidden; transition: transform .24s cubic-bezier(.2,.8,.2,1), visibility 0s linear .24s; padding-bottom: env(safe-area-inset-bottom); }
+  .menu-panel.open { transform: none; visibility: visible; transition: transform .24s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .menu-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 12px 20px; border-bottom: 1px solid var(--line); }
+  .menu-head .brand { font-size: .95rem; }
+  .menu-close svg { width: 18px; height: 18px; }
+  .menu-list { list-style: none; padding: 10px 10px 6px; overflow-y: auto; flex: 1; }
+  .menu-list a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; font-size: .96rem; font-weight: 700; color: var(--text); }
+  .menu-list a:hover, .menu-list a:focus-visible { background: var(--surface-2); }
+  .menu-list a .mi { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--cs); color: var(--c); flex-shrink: 0; }
+  .menu-list a .mi svg { width: 17px; height: 17px; }
+  .menu-list a small { margin-left: auto; font-size: .74rem; font-weight: 700; color: var(--muted); }
+  .menu-list a.sub { padding-left: 58px; font-size: .86rem; font-weight: 600; color: var(--text-2); }
+  .menu-foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 18px; border-top: 1px solid var(--line); }
+  .menu-foot a { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; color: var(--text-2); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); }
+  .menu-foot a svg { width: 14px; height: 14px; }
+  body.menu-open { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -323,6 +343,7 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-bot" viewBox="0 0 24 24"><rect width="16" height="12" x="4" y="8" rx="3"/><path d="M12 8V4M8 4h8"/><path d="M9 13v2M15 13v2"/><path d="M2 14h2M20 14h2"/></symbol>
     <symbol id="i-smart" viewBox="0 0 24 24"><rect width="12" height="20" x="6" y="2" rx="2.5"/><path d="M10 6h4"/><circle cx="12" cy="17" r="1"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
@@ -347,6 +368,9 @@
       <div class="top-actions">
         <a class="pill-link" href="https://chomibinine.vercel.app/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>메인 홈페이지</a>
         <a class="pill-link" href="https://github.com/chomibinine" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteMenu">
+          <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
         <button class="icon-btn" id="themeToggle" type="button" title="다크/라이트 모드 전환" aria-label="다크/라이트 모드 전환">
           <svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -543,7 +567,7 @@
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
-      <p class="sub-label">티스토리 · AI 비서 5파전 참가 중</p>
+      <p class="sub-label" id="tistory">티스토리 · AI 비서 5파전 참가 중</p>
       <div class="grid">
         <a href="https://robot-worklog.tistory.com/" target="_blank" rel="noopener" class="card"
            data-name="로봇 출근 일지 robot-worklog 티스토리 tistory 휴머노이드 피지컬 ai 로봇 아틀라스 공장 자동화 5파전 ai 비서">
@@ -787,6 +811,30 @@
   </footer>
 </div>
 
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+<nav class="menu-panel" id="siteMenu" role="dialog" aria-modal="true" aria-label="전체 메뉴" aria-hidden="true">
+  <div class="menu-head">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"></span><span>chomibinine</span></span>
+    <button class="icon-btn menu-close" id="menuClose" type="button" aria-label="메뉴 닫기"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="menu-list">
+      <li><a href="#novel" style="--c:var(--c-novel);--cs:var(--cs-novel)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-feather"/></svg></span>웹소설<small>2</small></a></li>
+      <li><a href="#sites" style="--c:var(--c-sites);--cs:var(--cs-sites)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span>내 사이트<small>4</small></a></li>
+      <li><a href="#blog" style="--c:var(--c-blog);--cs:var(--cs-blog)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-pen"/></svg></span>블로그<small>6</small></a></li>
+      <li><a class="sub" href="#tistory">티스토리 · AI 비서 5파전</a></li>
+      <li><a href="#youtube" style="--c:var(--c-yt);--cs:var(--cs-yt)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>유튜브<small>4</small></a></li>
+      <li><a href="#ebook" style="--c:var(--c-ebook);--cs:var(--cs-ebook)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>전자책<small>5</small></a></li>
+      <li><a href="#app" style="--c:var(--c-app);--cs:var(--cs-app)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span>앱<small>4</small></a></li>
+      <li><a href="#tools" style="--c:var(--c-tools);--cs:var(--cs-tools)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>도구 &amp; 작업공간<small>8</small></a></li>
+      <li><a href="#contact" style="--c:var(--c-contact);--cs:var(--cs-contact)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span>연락하기</a></li>
+  </ul>
+  <div class="menu-foot">
+    <a href="https://chomibinine.vercel.app/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>메인 홈페이지</a>
+    <a href="https://github.com/chomibinine" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+  </div>
+</nav>
+
 <a class="to-top" id="toTop" href="#top" aria-label="맨 위로"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 
 <script>
@@ -830,6 +878,44 @@
     try { document.execCommand('copy'); cb(); } catch (e) {}
     document.body.removeChild(ta);
   }
+
+  // ===== 삼선 메뉴 =====
+  var menuBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('siteMenu');
+  var overlay = document.getElementById('menuOverlay');
+  var menuClose = document.getElementById('menuClose');
+  function focusables() { return Array.prototype.slice.call(menu.querySelectorAll('a[href], button')); }
+  function openMenu() {
+    menu.classList.add('open'); overlay.classList.add('open');
+    menu.setAttribute('aria-hidden', 'false');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    setTimeout(function () { var f = focusables(); if (f[1]) f[1].focus(); }, 60);
+  }
+  function closeMenu(returnFocus) {
+    if (!menu.classList.contains('open')) return;
+    menu.classList.remove('open'); overlay.classList.remove('open');
+    menu.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    if (returnFocus) menuBtn.focus();
+  }
+  menuBtn.addEventListener('click', function () { menu.classList.contains('open') ? closeMenu(true) : openMenu(); });
+  menuClose.addEventListener('click', function () { closeMenu(true); });
+  overlay.addEventListener('click', function () { closeMenu(true); });
+  Array.prototype.forEach.call(menu.querySelectorAll('a[href]'), function (a) {
+    a.addEventListener('click', function () { closeMenu(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!menu.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); return; }
+    if (e.key === 'Tab') {
+      var f = focusables(); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
   // ===== SEARCH =====
   var input = document.getElementById('searchInput');
