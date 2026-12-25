@@ -248,6 +248,7 @@
   @media (min-width: 640px) { .tools { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
   .tool { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); transition: border-color .15s, transform .15s; min-width: 0; }
   .tool:hover { border-color: var(--line-2); transform: translateY(-1px); }
+  .tool.static, .tool.static:hover { transform: none; border-style: dashed; cursor: default; }
   .tool svg { width: 18px; height: 18px; color: var(--c-tools); }
   .tool span { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
   .tool b { font-size: .86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -633,7 +634,7 @@
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></span>
           <span class="body">
             <span class="nm">AI 실전 연구소</span>
-            <span class="ds">AI를 실제 일에 바로 쓰는 법, 프롬프트·업무 자동화 실전 팁 · 챗GPT</span>
+            <span class="ds">AI를 실제 일에 바로 쓰는 법, 프롬프트·업무 자동화 실전 팁 · 챗지피티</span>
           </span>
           <span class="meta"><span class="tag ts">Tistory</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -802,7 +803,7 @@
           <span class="sec-num">07</span>
           <h2 id="t-tools">도구 &amp; 작업공간</h2>
         </div>
-        <span class="sec-count">19 Links</span>
+        <span class="sec-count">21 Links</span>
       </header>
       <p class="sec-lead">AI 비서, 자주 가는 곳, 매일 쓰는 작업 도구 모음.</p>
       <p class="sub-label">AI 비서</p>
@@ -814,8 +815,14 @@
           <svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>제미나이</b><small>Gemini</small></span>
         </a>
         <a href="https://chatgpt.com" target="_blank" rel="noopener" class="tool" data-name="챗지피티 챗gpt chatgpt openai ai 비서">
-          <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>ChatGPT</b><small>OpenAI</small></span>
+          <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>챗지피티</b><small>OpenAI</small></span>
         </a>
+        <a href="https://muse.ai/" target="_blank" rel="noopener" class="tool" data-name="뮤즈 muse ai 비서 영상 콘텐츠">
+          <svg class="i" aria-hidden="true"><use href="#i-film"/></svg><span><b>뮤즈</b><small>Muse</small></span>
+        </a>
+        <div class="tool static" data-name="피클 pickle ai 비서 비서실장 앱">
+          <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span><b>피클</b><small>앱 전용 (모바일·PC 앱)</small></span>
+        </div>
       </div>
       <p class="sub-label">자주 가는 곳</p>
       <div class="tools">
@@ -925,7 +932,7 @@
       <li><a href="#youtube" style="--c:var(--c-yt);--cs:var(--cs-yt)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>유튜브<small>4</small></a></li>
       <li><a href="#ebook" style="--c:var(--c-ebook);--cs:var(--cs-ebook)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>전자책<small>5</small></a></li>
       <li><a href="#app" style="--c:var(--c-app);--cs:var(--cs-app)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span>앱<small>4</small></a></li>
-      <li><a href="#tools" style="--c:var(--c-tools);--cs:var(--cs-tools)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>도구 &amp; 작업공간<small>19</small></a></li>
+      <li><a href="#tools" style="--c:var(--c-tools);--cs:var(--cs-tools)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>도구 &amp; 작업공간<small>21</small></a></li>
       <li><a href="#contact" style="--c:var(--c-contact);--cs:var(--cs-contact)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span>연락하기</a></li>
   </ul>
   <div class="menu-foot">
