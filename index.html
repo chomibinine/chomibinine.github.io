@@ -231,6 +231,7 @@
   @media (min-width: 1100px) { .novels { grid-template-columns: repeat(3, 1fr); } }
   .novel { display: flex; gap: 14px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
   .novel:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); border-color: var(--line-2); }
+  .novel.static, .novel.static:hover { transform: none; box-shadow: var(--shadow); cursor: default; }
   .cover { position: relative; flex: 0 0 auto; width: 92px; aspect-ratio: 3 / 4.2; border-radius: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 10px; color: #fff; overflow: hidden; box-shadow: 0 10px 20px -10px rgba(0,0,0,.45); }
   .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), transparent 40%); pointer-events: none; }
   .n1 .cover { background: radial-gradient(circle at 75% 20%, #f8c26a 0 14%, transparent 15%), linear-gradient(160deg, #7a1f1f 0%, #3b0d0d 100%); }
@@ -390,7 +391,7 @@
     </div>
 
     <header class="hero">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>2026.12.25 업데이트</p>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>2027.01.02 업데이트</p>
       <h1 class="title">CHOMI<span class="g">BININE</span></h1>
       <p class="lede">
         글을 쓰고, 사이트를 만들고, 매일 새 글을 올립니다.
@@ -449,16 +450,16 @@
       </header>
       <p class="sec-lead">지금 연재 중인 이야기. 세 편 모두 무료로 1화부터 읽을 수 있어요.</p>
       <div class="novels">
-        <a href="https://www.joara.com/book/1903856" target="_blank" rel="noopener" class="novel n1"
-           data-name="사국지 ai 참모들과 삼국지에 나라를 세웠다 웹소설 조아라 joara 삼국지 대체역사 판타지 건국 코미디">
+        <div class="novel n1 static"
+           data-name="사국지 삼국지 성주가 됐는데 내 말이 자꾸 웅장해진다 웹소설 조아라 joara 삼국지 대체역사 판타지 건국 코미디 웅장">
           <span class="cover" aria-hidden="true"><span class="cv-k">사국지</span><span class="cv-s">四國志</span></span>
           <span class="nbody">
-            <span class="nplat">조아라 · 무료 연재 · 판타지</span>
-            <span class="nm">사국지: AI 참모들과 삼국지에 나라를 세웠다</span>
-            <span class="ds">눈을 떠 보니 서기 195년, 작은 성 운성의 성주. 위·촉·오 사이에서 AI 참모들과 네 번째 나라를 세운다.</span>
-            <span class="ncta">작품 보러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <span class="nplat">조아라 · 무료 연재 · 판타지 · 매일 밤 10시</span>
+            <span class="nm">사국지 : 삼국지 성주가 됐는데 내 말이 자꾸 웅장해진다</span>
+            <span class="ds">눈을 떠 보니 서기 195년, 작은 성 운성의 성주. 입만 열면 말이 웅장해지는 성주가 군웅 사이에서 네 번째 나라를 세운다.</span>
+            <span class="ncta">1월 2일 밤 10시 첫 공개</span>
           </span>
-        </a>
+        </div>
         <a href="https://www.munpia.com/novel/detail/636337" target="_blank" rel="noopener" class="novel n2"
            data-name="멸망 d-180 폐건물 샀더니 대한민국이 세 들어옴 웹소설 문피아 munpia 현대판타지 경매 부동산 아포칼립스 사이다">
           <span class="cover" aria-hidden="true"><span class="cv-k">D-180</span><span class="cv-s">멸망 건물주</span></span>
@@ -497,7 +498,7 @@
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-sprout"/></svg></span>
           <span class="body">
             <span class="nm">지식뿌리 (Knowledge Root)</span>
-            <span class="ds">암기 말고 뿌리부터 — 학습 모듈 20개 · 칼럼 67편 · 『수학에게 물어봐』 4권 본문 전체</span>
+            <span class="ds">암기 말고 뿌리부터 — 학습 모듈 20개 · 칼럼 80편(매일 추가) · 『수학에게 물어봐』 4권 본문 전체</span>
           </span>
           <span class="meta"><span class="tag ">Site</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -506,7 +507,7 @@
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></span>
           <span class="body">
             <span class="nm">운명뿌리 (Destiny Root)</span>
-            <span class="ds">사주·궁합·토정비결·점성술·타로·관상 — 운세 도구 6종</span>
+            <span class="ds">사주·궁합·토정비결·점성술·타로·관상 — 운세 도구 6종 · 칼럼 34편(매일 추가)</span>
           </span>
           <span class="meta"><span class="tag ">Site</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -923,7 +924,7 @@
     <span class="f-links">
       <a href="https://chomibinine.vercel.app/" target="_blank" rel="noopener">메인 홈페이지</a>
       <a href="https://github.com/chomibinine" target="_blank" rel="noopener">GitHub</a>
-      <span>Updated 2026.12.25</span>
+      <span>Updated 2027.01.02</span>
     </span>
   </footer>
 </div>
