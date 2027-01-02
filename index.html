@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>chomibinine — 디지털 허브</title>
-<meta name="description" content="초미비니(chomibinine)의 모든 링크 — 웹소설 3편, 사이트 4곳, 블로그 11곳, 유튜브 4채널, 전자책, Google Play 앱을 한 페이지에.">
+<meta name="description" content="초미비니(chomibinine)의 모든 링크 — 웹소설 3편, 사이트 4곳, 블로그 11곳, 유튜브 4채널, 전자책 10권을 한 페이지에.">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="chomibinine">
 <meta property="og:title" content="chomibinine — 디지털 허브">
-<meta property="og:description" content="웹소설 · 사이트 · 블로그 · 유튜브 · 전자책 · 앱까지, 초미비니의 모든 링크를 한 페이지에.">
+<meta property="og:description" content="웹소설 · 사이트 · 블로그 · 유튜브 · 전자책까지, 초미비니의 모든 링크를 한 페이지에.">
 <meta property="og:url" content="https://chomibinine.github.io/">
 <meta name="twitter:card" content="summary">
 <script>
@@ -140,7 +140,7 @@
   .lede b { color: var(--text); }
 
   .stats { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 640px; }
-  @media (min-width: 720px) { .stats { grid-template-columns: repeat(6, 1fr); max-width: none; } }
+  @media (min-width: 720px) { .stats { grid-template-columns: repeat(5, 1fr); max-width: none; } }
   .stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 12px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease; }
   .stat:hover { transform: translateY(-2px); border-color: var(--line-2); }
   .stat b { font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--c, var(--text)); font-variant-numeric: tabular-nums; }
@@ -208,10 +208,6 @@
   .body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
   .nm { font-size: .98rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
   .ds { font-size: .84rem; color: var(--muted); line-height: 1.45; }
-  .latest { display: flex; align-items: center; gap: 6px; margin-top: 4px; min-width: 0; font-size: .78rem; color: var(--text-2); }
-  .latest[hidden] { display: none; }
-  .latest b { flex-shrink: 0; font-size: .62rem; font-weight: 800; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; background: var(--cs); color: var(--c); }
-  .latest .lt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; align-self: stretch; justify-content: space-between; }
   .tag { font-size: .66rem; font-weight: 800; letter-spacing: .03em; padding: 3px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
   .tag.en { background: var(--cs-ebook); color: var(--c-ebook); }
@@ -231,6 +227,7 @@
   @media (min-width: 1100px) { .novels { grid-template-columns: repeat(3, 1fr); } }
   .novel { display: flex; gap: 14px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
   .novel:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); border-color: var(--line-2); }
+  .novel.static, .novel.static:hover { transform: none; box-shadow: var(--shadow); cursor: default; }
   .cover { position: relative; flex: 0 0 auto; width: 92px; aspect-ratio: 3 / 4.2; border-radius: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 10px; color: #fff; overflow: hidden; box-shadow: 0 10px 20px -10px rgba(0,0,0,.45); }
   .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), transparent 40%); pointer-events: none; }
   .n1 .cover { background: radial-gradient(circle at 75% 20%, #f8c26a 0 14%, transparent 15%), linear-gradient(160deg, #7a1f1f 0%, #3b0d0d 100%); }
@@ -390,19 +387,18 @@
     </div>
 
     <header class="hero">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>2026.12.25 업데이트</p>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>2027.01.02 업데이트</p>
       <h1 class="title">CHOMI<span class="g">BININE</span></h1>
       <p class="lede">
         글을 쓰고, 사이트를 만들고, 매일 새 글을 올립니다.
-        <b>웹소설부터 블로그·유튜브·전자책·앱까지</b> 한 페이지에 모았어요.
+        <b>웹소설부터 블로그·유튜브·전자책까지</b> 한 페이지에 모았어요.
       </p>
       <div class="stats" aria-label="한눈에 보기">
         <a class="stat" href="#novel" style="--c:var(--c-novel)"><b>3</b><span>웹소설</span></a>
         <a class="stat" href="#sites" style="--c:var(--c-sites)"><b>4</b><span>사이트</span></a>
         <a class="stat" href="#blog" style="--c:var(--c-blog)"><b>11</b><span>블로그</span></a>
         <a class="stat" href="#youtube" style="--c:var(--c-yt)"><b>4</b><span>유튜브</span></a>
-        <a class="stat" href="#ebook" style="--c:var(--c-ebook)"><b>5</b><span>전자책</span></a>
-        <a class="stat" href="#app" style="--c:var(--c-app)"><b>4</b><span>앱</span></a>
+        <a class="stat" href="#ebook" style="--c:var(--c-ebook)"><b>10</b><span>전자책</span></a>
       </div>
       <p class="visits" title="hits.sh 방문자 카운터 (오늘 / 전체)">방문자 <img src="https://hits.sh/chomibinine.github.io.svg?view=today-total&amp;style=flat-square&amp;label=today%20%2F%20total&amp;color=e8590c" alt="방문자 수 (오늘 / 전체)" height="20" loading="eager" decoding="async" onerror="this.parentNode.style.display='none'"></p>
     </header>
@@ -428,7 +424,6 @@
       <a href="#blog" style="--c:var(--c-blog)"><span class="dot" aria-hidden="true"></span>블로그</a>
       <a href="#youtube" style="--c:var(--c-yt)"><span class="dot" aria-hidden="true"></span>유튜브</a>
       <a href="#ebook" style="--c:var(--c-ebook)"><span class="dot" aria-hidden="true"></span>전자책</a>
-      <a href="#app" style="--c:var(--c-app)"><span class="dot" aria-hidden="true"></span>앱</a>
       <a href="#tools" style="--c:var(--c-tools)"><span class="dot" aria-hidden="true"></span>도구</a>
       <a href="#contact" style="--c:var(--c-contact)"><span class="dot" aria-hidden="true"></span>연락</a>
     </nav>
@@ -449,13 +444,13 @@
       </header>
       <p class="sec-lead">지금 연재 중인 이야기. 세 편 모두 무료로 1화부터 읽을 수 있어요.</p>
       <div class="novels">
-        <a href="https://www.joara.com/book/1903856" target="_blank" rel="noopener" class="novel n1"
-           data-name="사국지 ai 참모들과 삼국지에 나라를 세웠다 웹소설 조아라 joara 삼국지 대체역사 판타지 건국 코미디">
+        <a href="https://www.joara.com/book/1907256" target="_blank" rel="noopener" class="novel n1"
+           data-name="사국지 삼국지 성주가 됐는데 내 말이 자꾸 웅장해진다 웹소설 조아라 joara 삼국지 대체역사 판타지 건국 코미디 웅장">
           <span class="cover" aria-hidden="true"><span class="cv-k">사국지</span><span class="cv-s">四國志</span></span>
           <span class="nbody">
-            <span class="nplat">조아라 · 무료 연재 · 판타지</span>
-            <span class="nm">사국지: AI 참모들과 삼국지에 나라를 세웠다</span>
-            <span class="ds">눈을 떠 보니 서기 195년, 작은 성 운성의 성주. 위·촉·오 사이에서 AI 참모들과 네 번째 나라를 세운다.</span>
+            <span class="nplat">조아라 · 무료 연재 · 판타지 · 매일 밤 10시</span>
+            <span class="nm">사국지 : 삼국지 성주가 됐는데 내 말이 자꾸 웅장해진다</span>
+            <span class="ds">눈을 떠 보니 서기 195년, 작은 성 운성의 성주. 입만 열면 말이 웅장해지는 성주가 군웅 사이에서 네 번째 나라를 세운다.</span>
             <span class="ncta">작품 보러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </span>
         </a>
@@ -497,7 +492,7 @@
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-sprout"/></svg></span>
           <span class="body">
             <span class="nm">지식뿌리 (Knowledge Root)</span>
-            <span class="ds">암기 말고 뿌리부터 — 학습 모듈 20개 · 칼럼 67편 · 『수학에게 물어봐』 4권 본문 전체</span>
+            <span class="ds">암기 말고 뿌리부터 — 학습 모듈 20개 · 칼럼 80편(매일 추가) · 『수학에게 물어봐』 4권 본문 전체</span>
           </span>
           <span class="meta"><span class="tag ">Site</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -506,7 +501,7 @@
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></span>
           <span class="body">
             <span class="nm">운명뿌리 (Destiny Root)</span>
-            <span class="ds">사주·궁합·토정비결·점성술·타로·관상 — 운세 도구 6종</span>
+            <span class="ds">사주·궁합·토정비결·점성술·타로·관상 — 운세 도구 6종 · 칼럼 34편(매일 추가)</span>
           </span>
           <span class="meta"><span class="tag ">Site</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -542,53 +537,48 @@
       <p class="sec-lead">매일 새 글이 올라오는 구글 블로그 다섯 곳과 네이버 「AI 비서회의」, 그리고 AI 비서 다섯이 한 곳씩 맡아 겨루는 티스토리 「AI 비서 5파전」.</p>
       <p class="sub-label">Google·Naver 블로그 · 매일 새 글</p>
       <div class="grid">
-        <a href="https://oesinteolgi.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="oesinteolgi"
+        <a href="https://oesinteolgi.blogspot.com/" target="_blank" rel="noopener" class="card"
            data-name="외신털기 블로그 외신 해외 언론 글로벌 경제 테크 시사 뉴스 한국">
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-news"/></svg></span>
           <span class="body">
             <span class="nm">외신털기</span>
             <span class="ds">해외 언론 원문으로 읽는 글로벌 이슈와 한국 이야기</span>
-            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://asinayotv.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="asinayotv"
+        <a href="https://asinayotv.blogspot.com/" target="_blank" rel="noopener" class="card"
            data-name="아시나요티비 asinayotv 블로그 상식 과학 역사 생활 지식">
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-bulb"/></svg></span>
           <span class="body">
             <span class="nm">아시나요티비</span>
             <span class="ds">&quot;혹시 이거 아시나요?&quot; 상식·과학·역사·생활 지식</span>
-            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://destinyroot.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="destinyroot"
+        <a href="https://destinyroot.blogspot.com/" target="_blank" rel="noopener" class="card"
            data-name="DestinyRoot destinyroot blog english 글로벌 영어 사주 명리 동서양 운세 띠별 별자리 tarot horoscope saju">
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-globe"/></svg></span>
           <span class="body">
             <span class="nm">DestinyRoot</span>
             <span class="ds">English · 글로벌 사주·동서양 운세</span>
-            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag en">EN</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://destinote.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="destinote"
+        <a href="https://destinote.blogspot.com/" target="_blank" rel="noopener" class="card"
            data-name="운명노트 destinote 블로그 한국어 명리학 에세이 역사 인물 사주 풀이 대운">
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-notebook"/></svg></span>
           <span class="body">
             <span class="nm">운명노트</span>
             <span class="ds">명리학 에세이 · 역사 인물 사주 풀이</span>
-            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://beyondtheexam.blogspot.com/" target="_blank" rel="noopener" class="card" data-feed="beyondtheexam"
+        <a href="https://beyondtheexam.blogspot.com/" target="_blank" rel="noopener" class="card"
            data-name="시험엔 안 나오는데 beyond the exam 블로그 교과서 밖 호기심 과학 인문 언어">
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-compass"/></svg></span>
           <span class="body">
             <span class="nm">시험엔 안 나오는데</span>
             <span class="ds">교과서 밖 호기심 — 과학·인문·언어 이야기</span>
-            <span class="latest" hidden><b>최신</b><span class="lt"></span></span>
           </span>
           <span class="meta"><span class="tag ">Google</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -707,25 +697,25 @@
           <span class="sec-num">05</span>
           <h2 id="t-ebook">전자책</h2>
         </div>
-        <span class="sec-count">필명 초비담</span>
+        <span class="sec-count">10권 · 필명 초비담</span>
       </header>
       <p class="sec-lead">외우지 않고 이해하는 초미비니 학습 노트.</p>
       <div class="grid">
-        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480N250325010?LINK=NVE" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
-           data-name="초미비니의 비밀과외 노트 문학 개념편 초비담 전자책 교보문고 국어 문학">
-          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+        <a href="https://www.yes24.com/product/goods/204333545" target="_blank" rel="noopener" class="card" title="초비담 · 예스24 eBook"
+           data-name="영문에게 물어봐 초비담 전자책 예스24 작가와 영문법 영어 문법 어법 수능">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>
           <span class="body">
-            <span class="nm">초미비니의 비밀과외 노트 : 문학 개념편</span>
-            <span class="ds">문학 개념을 초미·비니 대화로 · 교보eBook</span>
+            <span class="nm">영문에게 물어봐</span>
+            <span class="ds">비유와 로직트리로 푸는 수능 영어 어법 · 예스24</span>
           </span>
           <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480D250410770?LINK=NVE" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
-           data-name="초미비니의 사자성어 노트 살아있는 사자성어 400선 초비담 전자책 교보문고">
+        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013934877" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
+           data-name="이네비터블 수능 어휘 800 inevitable 초비담 전자책 교보문고 영어 단어 수능">
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
           <span class="body">
-            <span class="nm">초미비니의 사자성어 노트</span>
-            <span class="ds">살아있는 사자성어 400선 · 교보eBook</span>
+            <span class="nm">이네비터블 수능 어휘 800</span>
+            <span class="ds">쪼개면 외워지는 수능 어휘 800, 20일 완성 · 교보eBook</span>
           </span>
           <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
@@ -747,63 +737,59 @@
           </span>
           <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <div class="card static"
-           data-name="영문에게 물어봐 초비담 전자책 작가와 영문법 영어 문법 어법 수능">
+        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/480N250325010?LINK=NVE" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
+           data-name="초미비니의 비밀과외 노트 문학 개념편 초비담 전자책 교보문고 국어 문학">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 비밀과외 노트 : 문학 개념편</span>
+            <span class="ds">문학 개념을 초미·비니 대화로 · 교보eBook</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://www.yes24.com/product/goods/207297645" target="_blank" rel="noopener" class="card" title="초비담 · 예스24 eBook"
+           data-name="초미비니의 사자성어 노트 개정판 초비담 전자책 예스24 국어 한자 성어">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 사자성어 노트 개정판</span>
+            <span class="ds">중·고등 국어 필수 사자성어 400, 20일 완성 · 예스24</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013984256" target="_blank" rel="noopener" class="card" title="초비담 · 교보eBook"
+           data-name="초미비니의 한국사 노트 초비담 전자책 교보문고 한국사 한능검 역사">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 한국사 노트</span>
+            <span class="ds">흐름으로 이해하고 암기법으로 굳히는 한국사 · 교보eBook</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://www.yes24.com/product/goods/207297636" target="_blank" rel="noopener" class="card" title="초비담 · 예스24 eBook"
+           data-name="초미비니의 통합사회 1 노트 초비담 전자책 예스24 통합사회 고1 사회">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 통합사회 1 노트</span>
+            <span class="ds">그림으로 이해하고 대화로 굳히는 통합사회 · 예스24</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://www.yes24.com/product/goods/208248003" target="_blank" rel="noopener" class="card" title="초비담 · 예스24 eBook"
+           data-name="초미비니의 통합사회 2 노트 초비담 전자책 예스24 통합사회 고1 사회">
+          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="body">
+            <span class="nm">초미비니의 통합사회 2 노트</span>
+            <span class="ds">그림으로 이해하고 대화로 굳히는 통합사회 · 예스24</span>
+          </span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="https://www.yes24.com/product/goods/208248318" target="_blank" rel="noopener" class="card" title="초비담 · 예스24 eBook"
+           data-name="시험엔 안 나오는데 초비담 전자책 예스24 교과서 잡학 교양 상식">
           <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>
           <span class="body">
-            <span class="nm">영문에게 물어봐</span>
-            <span class="ds">수능 영어 어법 · 작가와 유통 완료, 서점 링크 준비 중</span>
+            <span class="nm">시험엔 안 나오는데</span>
+            <span class="ds">교과서 한 줄 뒤에 숨은 120가지 이야기 · 예스24</span>
           </span>
-          <span class="meta"><span class="tag warn">곧 공개</span></span>
-        </div>
-      </div>
-    </section>
-    <section id="app" class="section" style="--c:var(--c-app);--cs:var(--cs-app)" aria-labelledby="t-app">
-      <header class="sec-head">
-        <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span>
-        <div class="sec-title">
-          <span class="sec-num">06</span>
-          <h2 id="t-app">앱</h2>
-        </div>
-        <span class="sec-count">Google Play</span>
-      </header>
-      <p class="sec-lead">자투리 시간에 쪼개 푸는 학습 퀴즈 앱.</p>
-      <div class="grid">
-        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.sajaquizwebview" target="_blank" rel="noopener" class="card"
-           data-name="초미비니의 사자성어 쪼개기 앱 구글플레이 안드로이드 한자 성어">
-          <span class="ic glyph" aria-hidden="true">成</span>
-          <span class="body">
-            <span class="nm">사자성어 쪼개기</span>
-            <span class="ds">400개 · 20일 커리큘럼 · 퀴즈·오답노트</span>
-          </span>
-          <span class="meta"><span class="tag ">Play</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.chomibini.wordsquizm" target="_blank" rel="noopener" class="card"
-           data-name="초미비니의 중학 영단어 쪼개기 앱 구글플레이 중등 영어">
-          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-type"/></svg></span>
-          <span class="body">
-            <span class="nm">중학 영단어 쪼개기</span>
-            <span class="ds">중학 필수 영단어 · 범위 선택 · 오답노트</span>
-          </span>
-          <span class="meta"><span class="tag ">Play</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.wordsquizh" target="_blank" rel="noopener" class="card"
-           data-name="초미비니의 고등 영단어 쪼개기 앱 구글플레이 고등 수능 영어">
-          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-lang"/></svg></span>
-          <span class="body">
-            <span class="nm">고등 영단어 쪼개기</span>
-            <span class="ds">고등·수능 필수 영단어 1,000 · 퀴즈·레벨업</span>
-          </span>
-          <span class="meta"><span class="tag ">Play</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.chomibinine.korhistory" target="_blank" rel="noopener" class="card"
-           data-name="초미비니의 한국사 쪼개기 앱 구글플레이 한국사 퀴즈 한능검">
-          <span class="ic" aria-hidden="true"><svg class="i"><use href="#i-landmark"/></svg></span>
-          <span class="body">
-            <span class="nm">한국사 쪼개기</span>
-            <span class="ds">한국사 퀴즈 · 레벨업·콤보 · 오답노트</span>
-          </span>
-          <span class="meta"><span class="tag ">Play</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="meta"><span class="tag ">eBook</span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </section>
@@ -811,7 +797,7 @@
       <header class="sec-head">
         <span class="sec-badge" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>
         <div class="sec-title">
-          <span class="sec-num">07</span>
+          <span class="sec-num">06</span>
           <h2 id="t-tools">도구 &amp; 작업공간</h2>
         </div>
         <span class="sec-count">21 Links</span>
@@ -895,7 +881,7 @@
       <section id="contact" class="panel" style="--c:var(--c-contact)" aria-labelledby="t-contact">
         <h3 id="t-contact">CONTACT</h3>
         <p class="contact-addr">chomibinine@gmail.com</p>
-        <p class="contact-note">전자책·앱·제휴 문의는 메일로 주세요. 확인하는 대로 답장드릴게요.</p>
+        <p class="contact-note">전자책·제휴 문의는 메일로 주세요. 확인하는 대로 답장드릴게요.</p>
         <div class="btn-row">
           <a href="mailto:chomibinine@gmail.com" class="btn primary"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>메일 보내기</a>
           <button class="btn" id="copyEmailBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>주소 복사</span></button>
@@ -906,11 +892,11 @@
         <p class="about-big">쓰고 · 만들고 · 매일 올립니다</p>
         <p>
           필명 <b>초비담</b>, 브랜드 <b>초미비니</b>. 국어·영어·한자·수학을 '외우지 않고 뿌리부터' 이해하도록
-          다시 쓴 학습 노트를 전자책과 앱으로 만들고, 그 원고를 사이트·블로그·영상으로 다시 펼칩니다.
+          다시 쓴 학습 노트를 전자책으로 만들고, 그 원고를 사이트·블로그·영상으로 다시 펼칩니다.
           요즘은 웹소설 세 편도 이어 쓰고 있어요.
         </p>
         <div class="about-tags">
-          <span>웹소설</span><span>전자책</span><span>학습 앱</span><span>지식 포털</span><span>명리·운세</span><span>데일리 블로그</span>
+          <span>웹소설</span><span>전자책</span><span>지식 포털</span><span>명리·운세</span><span>데일리 블로그</span>
         </div>
       </aside>
     </div>
@@ -923,7 +909,7 @@
     <span class="f-links">
       <a href="https://chomibinine.vercel.app/" target="_blank" rel="noopener">메인 홈페이지</a>
       <a href="https://github.com/chomibinine" target="_blank" rel="noopener">GitHub</a>
-      <span>Updated 2026.12.25</span>
+      <span>Updated 2027.01.02</span>
     </span>
   </footer>
 </div>
@@ -941,8 +927,7 @@
       <li><a href="#blog" style="--c:var(--c-blog);--cs:var(--cs-blog)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-pen"/></svg></span>블로그<small>11</small></a></li>
       <li><a class="sub" href="#tistory">티스토리 · AI 비서 5파전</a></li>
       <li><a href="#youtube" style="--c:var(--c-yt);--cs:var(--cs-yt)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>유튜브<small>4</small></a></li>
-      <li><a href="#ebook" style="--c:var(--c-ebook);--cs:var(--cs-ebook)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>전자책<small>5</small></a></li>
-      <li><a href="#app" style="--c:var(--c-app);--cs:var(--cs-app)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span>앱<small>4</small></a></li>
+      <li><a href="#ebook" style="--c:var(--c-ebook);--cs:var(--cs-ebook)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-book-open"/></svg></span>전자책<small>10</small></a></li>
       <li><a href="#tools" style="--c:var(--c-tools);--cs:var(--cs-tools)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></span>도구 &amp; 작업공간<small>21</small></a></li>
       <li><a href="#contact" style="--c:var(--c-contact);--cs:var(--cs-contact)"><span class="mi" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span>연락하기</a></li>
   </ul>
@@ -1088,35 +1073,6 @@
     var typing = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
     if (e.key === '/' && !typing) { e.preventDefault(); input.focus(); input.select(); }
     else if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; doSearch(); input.blur(); }
-  });
-
-  // ===== BLOG: LATEST POST (Blogger JSONP feed) =====
-  var feedCards = Array.prototype.slice.call(document.querySelectorAll('[data-feed]'));
-  feedCards.forEach(function (card, i) {
-    var blog = card.getAttribute('data-feed');
-    if (!/^[a-z0-9-]+$/.test(blog)) return;
-    var cb = '__hubFeed' + i;
-    var sc = document.createElement('script');
-    window[cb] = function (data) {
-      try {
-        var e = data && data.feed && data.feed.entry && data.feed.entry[0];
-        if (!e) return;
-        var title = (e.title && e.title.$t) || '';
-        var d = e.published && e.published.$t ? new Date(e.published.$t) : null;
-        if (!title) return;
-        var line = card.querySelector('.latest');
-        var when = d && !isNaN(d) ? ' · ' + (d.getMonth() + 1) + '.' + d.getDate() : '';
-        line.querySelector('.lt').textContent = title + when;
-        line.hidden = false;
-        card.setAttribute('title', '최신 글: ' + title);
-        card._haystack += ' ' + title.toLowerCase();
-      } catch (err) {}
-      finally { try { delete window[cb]; } catch (e2) { window[cb] = undefined; } if (sc.parentNode) sc.parentNode.removeChild(sc); }
-    };
-    sc.src = 'https://' + blog + '.blogspot.com/feeds/posts/summary?alt=json-in-script&max-results=1&callback=' + cb;
-    sc.async = true;
-    sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); };
-    document.body.appendChild(sc);
   });
 
   // ===== ACTIVE SECTION IN NAV + BACK TO TOP =====
